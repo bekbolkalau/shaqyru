@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Электронды шақырту — дизайндар</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root { --bg: #F7F3EC; --ink: #23201D; --muted: #7A736B; --accent: #0F3B33; --line: #E6DDCF; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font-family: "Montserrat", Arial, sans-serif; }
+  header { text-align: center; padding: 48px 16px 24px; max-width: 720px; margin: 0 auto; }
+  h1 { font-size: clamp(26px, 6vw, 40px); margin: 0 0 10px; font-weight: 800; letter-spacing: -.02em; }
+  header p { color: var(--muted); margin: 0; line-height: 1.6; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 28px; max-width: 1040px;
+    margin: 0 auto; padding: 16px 16px 40px; }
+  .item { text-align: center; }
+  .phone { width: 250px; height: 520px; margin: 0 auto; border-radius: 36px; background: #111; padding: 10px;
+    box-shadow: 0 20px 40px rgba(0,0,0,.18); position: relative; }
+  .phone .screen { width: 100%; height: 100%; border-radius: 28px; overflow: hidden; background: #fff; position: relative; }
+  /* render each design at real phone width, then shrink it into the frame */
+  .phone iframe { width: 375px; height: 820px; border: 0; transform: scale(.611); transform-origin: 0 0; pointer-events: none; }
+  .item h2 { font-size: 18px; margin: 18px 0 4px; }
+  .item .for { color: var(--muted); font-size: 14px; margin-bottom: 12px; }
+  .item a { display: inline-block; text-decoration: none; background: var(--accent); color: #fff; font-weight: 700; font-size: 14px;
+    padding: 12px 22px; border-radius: 999px; }
+  .group { text-align: center; font-size: 24px; margin: 28px 16px 4px; }
+  .group-sub { text-align: center; color: var(--muted); margin: 0 16px 8px; }
+  .includes { max-width: 720px; margin: 0 auto 56px; padding: 0 16px; }
+  .includes ul { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; }
+  .includes li { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; font-size: 14px; }
+  .includes h3 { text-align: center; font-size: 20px; margin: 0 0 16px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Электронды шақырту</h1>
+  <p>Тойыңызға арналған жеке сайт-шақырту. Сілтемені WhatsApp-қа жібересіз — қонақтарыңыз телефоннан ашады.</p>
+</header>
+
+<h2 class="group">Фото дизайндар</h2>
+<p class="group-sub">Әдемі фото-фон және анимация. Өз суретіңізді де қоюға болады.</p>
+<div class="grid">
+  <div class="item">
+    <div class="phone"><div class="screen"><iframe src="kiiz-ui.html" title="Киіз үй" loading="lazy"></iframe></div></div>
+    <h2>Киіз үй</h2>
+    <div class="for">Үйлену той — ұлттық стиль</div>
+    <a href="kiiz-ui.html" target="_blank">Ашып көру</a>
+  </div>
+  <div class="item">
+    <div class="phone"><div class="screen"><iframe src="sakina.html" title="Сақина" loading="lazy"></iframe></div></div>
+    <h2>Сақина</h2>
+    <div class="for">Үйлену той — нәзік, гүлді</div>
+    <a href="sakina.html" target="_blank">Ашып көру</a>
+  </div>
+  <div class="item">
+    <div class="phone"><div class="screen"><iframe src="zhuldyzdy-tun.html" title="Жұлдызды түн" loading="lazy"></iframe></div></div>
+    <h2>Жұлдызды түн</h2>
+    <div class="for">Үйлену той — кешкі той</div>
+    <a href="zhuldyzdy-tun.html" target="_blank">Ашып көру</a>
+  </div>
+  <div class="item">
+    <div class="phone"><div class="screen"><iframe src="kogershin.html" title="Ақ көгершін" loading="lazy"></iframe></div></div>
+    <h2>Ақ көгершін</h2>
+    <div class="for">Қыз ұзату, үйлену той</div>
+    <a href="kogershin.html" target="_blank">Ашып көру</a>
+  </div>
+  <div class="item">
+    <div class="phone"><div class="screen"><iframe src="saukele.html" title="Сәукеле" loading="lazy"></iframe></div></div>
+    <h2>Сәукеле</h2>
+    <div class="for">Беташар, келін түсіру</div>
+    <a href="saukele.html" target="_blank">Ашып көру</a>
+  </div>
+  <div class="item">
+    <div class="phone"><div class="screen"><iframe src="kulynshak.html" title="Құлыншақ" loading="lazy"></iframe></div></div>
+    <h2>Құлыншақ</h2>
+    <div class="for">Тұсаукесер, туған күн</div>
+    <a href="kulynshak.html" target="_blank">Ашып көру</a>
+  </div>
+</div>
+
+<h2 class="group">Минимал дизайндар</h2>
+<p class="group-sub">Жеңіл, таза стиль — суретсіз де әдемі.</p>
+<div class="grid">
+  <div class="item">
+    <div class="phone"><div class="screen"><iframe src="uylenu.html" title="Жасыл алтын" loading="lazy"></iframe></div></div>
+    <h2>Жасыл алтын</h2>
+    <div class="for">Үйлену той, беташар</div>
+    <a href="uylenu.html" target="_blank">Ашып көру</a>
+  </div>
+  <div class="item">
+    <div class="phone"><div class="screen"><iframe src="kyz-uzatu.html" title="Ақ гүл" loading="lazy"></iframe></div></div>
+    <h2>Ақ гүл</h2>
+    <div class="for">Қыз ұзату, құда түсу</div>
+    <a href="kyz-uzatu.html" target="_blank">Ашып көру</a>
+  </div>
+  <div class="item">
+    <div class="phone"><div class="screen"><iframe src="tusaukeser.html" title="Балапан" loading="lazy"></iframe></div></div>
+    <h2>Балапан</h2>
+    <div class="for">Тұсаукесер, шілдехана, туған күн</div>
+    <a href="tusaukeser.html" target="_blank">Ашып көру</a>
+  </div>
+</div>
+
+<section class="includes">
+  <h3>Әр шақыртуда бар</h3>
+  <ul>
+    <li>⏳ Тойға дейінгі уақыт санағы</li>
+    <li>📍 2ГИС картасы бір батырмамен</li>
+    <li>🗓 Телефон күнтізбесіне еске салу</li>
+    <li>✅ Келетінін WhatsApp арқылы растау</li>
+    <li>🎵 Өз әніңізді қосуға болады</li>
+    <li>📷 Өз суретіңізді қоюға болады</li>
+    <li>📋 Той бағдарламасы</li>
+  </ul>
+</section>
+</body>
+</html>

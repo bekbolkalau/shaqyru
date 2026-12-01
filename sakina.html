@@ -1,0 +1,428 @@
+<!doctype html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F7F5F0">
+<title>Үйлену тойына шақыру</title>
+<meta property="og:title" content="Тойға шақыру">
+<meta property="og:description" content="Сіздерді тойымыздың қадірлі қонағы болуға шақырамыз!">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@200;300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #F7F5F0; --paper: #FFFFFF; --gold: #B49557; --gold-2: #E4D6B5; --rose: #5E6E57; --ink: #2F332D; --muted: #7F857A; --line: #E4E2D9;
+    --serif: "Cormorant Garamond", Georgia, serif; --sans: "Inter", -apple-system, Arial, sans-serif;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--cream); color: var(--ink); font: 15px/1.65 var(--sans); overflow-x: hidden; }
+  body.locked { overflow: hidden; height: 100vh; }
+  .eyebrow { font: 500 11px var(--sans); letter-spacing: .32em; text-transform: uppercase; }
+  .amp { font-family: var(--serif); font-style: italic; }
+
+  /* photo with a slow drift, used by cover and hero */
+  .photo { position: absolute; inset: -4%; background: #C9A584 var(--photo) center bottom/cover no-repeat; animation: drift 22s ease-in-out infinite alternate; }
+  @keyframes drift { from { transform: scale(1) translate(0, 0); } to { transform: scale(1.08) translate(-1.5%, -1%); } }
+
+  /* doves flying across the sky */
+  .doves { position: absolute; inset: 0; pointer-events: none; overflow: hidden; z-index: 2; }
+  .dove { position: absolute; width: 46px; height: 32px; left: -60px; animation: fly 16s linear infinite; }
+  .dove.b { width: 36px; height: 25px; animation-duration: 19s; animation-delay: -6s; }
+  .dove svg { width: 100%; height: 100%; overflow: visible; filter: drop-shadow(0 2px 4px rgba(0,0,0,.15)); }
+  .dove .w { transform-origin: 28px 19px; animation: flap .5s ease-in-out infinite alternate; }
+  .dove.b .w { animation-duration: .42s; }
+  @keyframes flap { from { transform: scaleY(1); } to { transform: scaleY(-.55); } }
+  @keyframes fly {
+    0% { transform: translate(0, 52vh) rotate(-6deg); opacity: 0; }
+    6% { opacity: 1; }
+    50% { transform: translate(55vw, 40vh) rotate(-3deg); }
+    94% { opacity: 1; }
+    100% { transform: translate(115vw, 32vh) rotate(-8deg); opacity: 0; }
+  }
+
+  /* ---------- cover ---------- */
+  .cover { position: fixed; inset: 0; z-index: 50; overflow: hidden; color: #fff; text-align: center;
+    transition: opacity 1s ease, visibility 1s, transform 1.2s cubic-bezier(.7,0,.2,1); }
+  .cover.gone { opacity: 0; visibility: hidden; transform: scale(1.06); }
+  .cover .shade { position: absolute; inset: 0; z-index: 1;
+    background: linear-gradient(180deg, rgba(70,40,30,.38) 0%, rgba(70,40,30,.12) 42%, rgba(0,0,0,0) 60%, rgba(30,20,15,.35) 100%); }
+  .cover .in { position: relative; z-index: 3; height: 100%; display: flex; flex-direction: column; justify-content: space-between; align-items: center;
+    padding: calc(14vh + env(safe-area-inset-top)) 24px calc(44px + env(safe-area-inset-bottom)); }
+  .cover .names { font: italic 400 clamp(48px, 14vw, 72px)/1 var(--serif); margin: 14px 0 6px; text-shadow: 0 2px 20px rgba(0,0,0,.3); }
+  .cover .date { font: 300 13px var(--sans); letter-spacing: .32em; opacity: .9; }
+  .open-btn { margin-top: 30px; border: 1px solid rgba(255,255,255,.6); background: rgba(255,255,255,.14); backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px); color: #fff; border-radius: 999px; padding: 15px 32px; font: 500 13px var(--sans); letter-spacing: .16em;
+    text-transform: uppercase; cursor: pointer; animation: glow 2.4s ease-in-out infinite; }
+  @keyframes glow { 0%,100% { box-shadow: 0 0 0 0 rgba(255,255,255,.35); } 50% { box-shadow: 0 0 0 10px rgba(255,255,255,0); } }
+
+  /* ---------- hero ---------- */
+  .hero { position: relative; height: 100svh; min-height: 560px; overflow: hidden; color: #fff; text-align: center; }
+  .hero .shade { position: absolute; inset: 0; z-index: 1;
+    background: linear-gradient(180deg, rgba(43,30,26,.35) 0%, rgba(43,30,26,0) 38%, rgba(43,30,26,0) 62%, var(--cream) 100%); }
+  .hero .in { position: relative; z-index: 3; padding: calc(56px + env(safe-area-inset-top)) 22px 0; }
+  .hero .names { font: italic 400 clamp(56px, 17vw, 96px)/.95 var(--serif); margin: 16px 0 12px; text-shadow: 0 2px 24px rgba(0,0,0,.35); }
+  .hero .names .amp { display: block; font-size: .55em; color: var(--gold-2); margin: 4px 0; }
+  .hero .date { font: 300 14px var(--sans); letter-spacing: .36em; }
+
+  /* ---------- sections ---------- */
+  section { padding: 56px 22px; max-width: 540px; margin: 0 auto; text-align: center; }
+  section .eyebrow { color: var(--gold); }
+  h2 { font: italic 400 clamp(38px, 11vw, 52px)/1.05 var(--serif); margin: 12px 0 22px; color: var(--ink); }
+  .text { font: 400 23px/1.5 var(--serif); margin: 0; }
+  .text b { font-style: italic; font-weight: 500; color: var(--gold); }
+  .muted { color: var(--muted); }
+  .sprig { width: 120px; height: 24px; margin: 26px auto 0; display: block; }
+
+  .countdown { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+  .countdown div { aspect-ratio: 1; border-radius: 50%; border: 1px solid var(--gold-2); display: flex; flex-direction: column; justify-content: center; background: var(--paper); }
+  .countdown b { font: 200 30px/1 var(--sans); letter-spacing: -.04em; }
+  .countdown span { font: 500 9px var(--sans); letter-spacing: .16em; text-transform: uppercase; color: var(--muted); margin-top: 4px; }
+
+  .band { position: relative; overflow: hidden; color: #fff; max-width: none; padding: 70px 22px; }
+  .band .photo { inset: -10%; filter: blur(2px) brightness(.55); animation-duration: 30s; }
+  .band .in { position: relative; z-index: 1; max-width: 480px; margin: 0 auto; }
+  .band .eyebrow { color: var(--gold-2); }
+  .band .big { font: 300 30px/1.2 var(--sans); letter-spacing: -.02em; margin: 14px 0 4px; }
+  .band .venue { font: italic 500 32px/1.15 var(--serif); margin-top: 22px; }
+  .band .muted { color: rgba(255,255,255,.75); }
+  .row { display: flex; gap: 8px; margin-top: 22px; }
+  .btn { flex: 1; display: inline-flex; align-items: center; justify-content: center; text-decoration: none; cursor: pointer; border-radius: 999px;
+    padding: 14px; font: 500 14px var(--sans); border: 1px solid transparent; white-space: nowrap; }
+  .btn.light { background: #fff; color: var(--ink); }
+  .btn.ghost { background: rgba(255,255,255,.12); color: #fff; border-color: rgba(255,255,255,.5); }
+  .btn.gold { background: var(--gold); color: #fff; width: 100%; padding: 17px; font-size: 15px; }
+  .btn:active { transform: scale(.98); }
+
+  .timeline { max-width: 360px; margin: 0 auto; text-align: left; position: relative; }
+  .timeline::before { content: ""; position: absolute; left: 50%; top: 4px; bottom: 4px; width: 1px; background: var(--gold-2); }
+  .tl { display: grid; grid-template-columns: 1fr 1fr; gap: 34px; padding: 12px 0; position: relative; align-items: center; }
+  .tl::after { content: ""; position: absolute; left: 50%; top: 50%; width: 8px; height: 8px; background: var(--gold); transform: translate(-50%, -50%) rotate(45deg); }
+  .tl time { text-align: right; font: 200 26px/1 var(--sans); letter-spacing: -.04em; color: var(--gold); }
+  .tl p { margin: 0; font: italic 400 20px/1.2 var(--serif); }
+
+  .hosts .who { font: italic 400 36px/1.15 var(--serif); }
+
+  form { text-align: left; background: var(--paper); border-radius: 26px; padding: 26px 20px; border: 1px solid var(--line); box-shadow: 0 30px 60px -40px rgba(58,44,39,.5); }
+  label { display: block; font: 500 11px var(--sans); letter-spacing: .18em; text-transform: uppercase; color: var(--muted); margin: 18px 0 8px; }
+  form > label:first-child { margin-top: 0; }
+  input, textarea { width: 100%; border: 0; border-bottom: 1px solid var(--line); background: transparent; border-radius: 0; padding: 10px 2px;
+    font: 400 20px var(--serif); color: var(--ink); outline: none; }
+  input:focus, textarea:focus { border-color: var(--gold); }
+  input::placeholder, textarea::placeholder { color: #C2B2A6; font-style: italic; }
+  .seg { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .seg button { border: 1px solid var(--line); background: transparent; border-radius: 999px; padding: 12px 8px; font: 500 14px var(--sans); color: var(--ink); cursor: pointer; }
+  .seg button.on { background: var(--ink); border-color: var(--ink); color: #fff; }
+  .stepper { display: flex; align-items: center; gap: 18px; }
+  .stepper button { width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--line); background: transparent; color: var(--gold); font-size: 22px; cursor: pointer; }
+  .stepper output { font: 200 32px var(--sans); min-width: 30px; text-align: center; }
+  form .btn { margin-top: 24px; }
+
+  footer { position: relative; overflow: hidden; color: #fff; text-align: center; padding: 90px 22px calc(120px + env(safe-area-inset-bottom)); }
+  footer .photo { filter: brightness(.6); }
+  footer .in { position: relative; z-index: 1; }
+  footer .names { font: italic 400 50px/1 var(--serif); margin-top: 12px; }
+
+  .cta { position: fixed; left: 16px; right: 16px; bottom: calc(14px + env(safe-area-inset-bottom)); z-index: 30; max-width: 500px; margin: 0 auto;
+    display: flex; align-items: center; justify-content: space-between; padding: 8px 8px 8px 22px; border: 0; cursor: pointer;
+    background: rgba(255,253,249,.85); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-radius: 999px;
+    box-shadow: 0 12px 30px -10px rgba(58,44,39,.45); font: 500 14px var(--sans); color: var(--ink);
+    transform: translateY(150%); transition: transform .45s cubic-bezier(.2,.9,.2,1); }
+  .cta.show { transform: none; }
+  .cta i { font-style: normal; background: var(--gold); color: #fff; border-radius: 999px; padding: 11px 18px; }
+
+  .music { position: fixed; right: 16px; top: calc(16px + env(safe-area-inset-top)); z-index: 31; width: 44px; height: 44px; border-radius: 50%;
+    border: 0; background: rgba(255,253,249,.85); color: var(--gold); font-size: 18px; cursor: pointer; display: none; }
+  .music.on { animation: spin 5s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  .reveal { opacity: 0; transform: translateY(26px); transition: opacity 1.1s ease, transform 1.1s cubic-bezier(.2,.8,.2,1); }
+  .reveal.in { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) {
+    .reveal { opacity: 1; transform: none; transition: none; }
+    .photo, .dove, .dove .w, .open-btn, .music.on { animation: none; }
+    .doves { display: none; }
+  }
+  .toast { position: fixed; left: 50%; top: calc(20px + env(safe-area-inset-top)); transform: translateX(-50%); background: var(--ink); color: #fff;
+    padding: 10px 16px; border-radius: 12px; font-size: 14px; opacity: 0; transition: opacity .3s; z-index: 60; pointer-events: none; }
+  .toast.show { opacity: 1; }
+  /* drifting gold dust */
+  .dust { position: absolute; inset: 0; z-index: 2; pointer-events: none; overflow: hidden; }
+  .dust i { position: absolute; width: calc(10px * var(--s)); height: calc(10px * var(--s)); border-radius: 50%;
+    background: radial-gradient(circle, rgba(255,240,200,.95), rgba(214,182,110,.5) 55%, rgba(214,182,110,0) 72%);
+    animation: drift-dust ease-in-out infinite alternate; opacity: .8; }
+  @keyframes drift-dust { 0% { transform: translate(0, 0) scale(.7); opacity: .25; } 50% { opacity: .95; } 100% { transform: translate(18px, -26px) scale(1.1); opacity: .4; } }
+  .cover, .hero { color: var(--ink); }
+  .cover .shade { background: linear-gradient(180deg, rgba(247,245,240,.55) 0%, rgba(247,245,240,.15) 40%, rgba(0,0,0,0) 60%, rgba(47,51,45,.2) 100%); }
+  .hero .shade { background: linear-gradient(180deg, rgba(247,245,240,.4) 0%, rgba(247,245,240,0) 40%, rgba(0,0,0,0) 66%, var(--cream) 100%); }
+  .cover .names, .hero .names { color: var(--rose); text-shadow: 0 1px 18px rgba(255,255,255,.9); }
+  .cover .amp, .hero .names .amp { color: var(--gold); }
+  .open-btn { color: #fff; background: var(--rose); border-color: var(--rose); backdrop-filter: none; -webkit-backdrop-filter: none; animation: none; }
+  .seg button.on { background: var(--rose); border-color: var(--rose); }
+  .btn.gold { background: var(--rose); }
+  .cta i { background: var(--rose); }
+  @media (prefers-reduced-motion: reduce) { .dust { display: none; } }
+</style>
+</head>
+<body class="locked">
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="dove" viewBox="0 0 60 40">
+    <path d="M2 23 L10 21 L4 28 Z" fill="#fff"/>
+    <path d="M8 22 C18 17 32 17 44 19 C49 20 53 18 57 15 C55 21 50 25 44 26 C32 28 18 27 8 22 Z" fill="#fff"/>
+    <circle cx="51" cy="18.5" r=".9" fill="#5a4a42"/>
+    <path class="w" d="M22 19 C24 8 33 1 43 0 C39 8 35 14 33 19 Z" fill="#F4EFE8"/>
+  </symbol>
+</svg>
+
+<div class="cover" id="cover">
+  <div class="photo"></div>
+  <div class="shade"></div>
+  <div class="dust" aria-hidden="true"><i style="left:90%;top:61%;animation-delay:-2.3s;animation-duration:7.3s;--s:1.03"></i><i style="left:5%;top:63%;animation-delay:-2.8s;animation-duration:8.7s;--s:0.89"></i><i style="left:30%;top:40%;animation-delay:-1.0s;animation-duration:6.5s;--s:0.81"></i><i style="left:66%;top:14%;animation-delay:-1.3s;animation-duration:7.4s;--s:0.72"></i><i style="left:20%;top:59%;animation-delay:-6.9s;animation-duration:6.7s;--s:0.83"></i><i style="left:48%;top:52%;animation-delay:-7.7s;animation-duration:5.9s;--s:0.64"></i><i style="left:32%;top:33%;animation-delay:-0.1s;animation-duration:10.0s;--s:0.65"></i><i style="left:39%;top:4%;animation-delay:-1.2s;animation-duration:8.2s;--s:0.99"></i><i style="left:43%;top:20%;animation-delay:-5.5s;animation-duration:8.1s;--s:0.99"></i><i style="left:89%;top:10%;animation-delay:-3.7s;animation-duration:10.2s;--s:1.26"></i><i style="left:90%;top:54%;animation-delay:-3.2s;animation-duration:7.4s;--s:0.89"></i><i style="left:54%;top:11%;animation-delay:-1.5s;animation-duration:10.9s;--s:0.85"></i><i style="left:17%;top:47%;animation-delay:-4.8s;animation-duration:5.6s;--s:0.95"></i><i style="left:71%;top:16%;animation-delay:-7.6s;animation-duration:8.7s;--s:0.56"></i></div>
+  <div class="in">
+    <div>
+      <div class="eyebrow" data-f="kind"></div>
+      <div class="names"><span data-f="name1"></span><span data-pair> <span class="amp">&amp;</span> </span><span data-f="name2" data-pair></span></div>
+      <div class="date" data-f="dots"></div>
+    </div>
+    <button class="open-btn" id="openBtn">Шақыртуды ашу</button>
+  </div>
+</div>
+
+<header class="hero">
+  <div class="photo"></div>
+  <div class="shade"></div>
+  <div class="dust" aria-hidden="true"><i style="left:90%;top:61%;animation-delay:-2.3s;animation-duration:7.3s;--s:1.03"></i><i style="left:5%;top:63%;animation-delay:-2.8s;animation-duration:8.7s;--s:0.89"></i><i style="left:30%;top:40%;animation-delay:-1.0s;animation-duration:6.5s;--s:0.81"></i><i style="left:66%;top:14%;animation-delay:-1.3s;animation-duration:7.4s;--s:0.72"></i><i style="left:20%;top:59%;animation-delay:-6.9s;animation-duration:6.7s;--s:0.83"></i><i style="left:48%;top:52%;animation-delay:-7.7s;animation-duration:5.9s;--s:0.64"></i><i style="left:32%;top:33%;animation-delay:-0.1s;animation-duration:10.0s;--s:0.65"></i><i style="left:39%;top:4%;animation-delay:-1.2s;animation-duration:8.2s;--s:0.99"></i><i style="left:43%;top:20%;animation-delay:-5.5s;animation-duration:8.1s;--s:0.99"></i><i style="left:89%;top:10%;animation-delay:-3.7s;animation-duration:10.2s;--s:1.26"></i><i style="left:90%;top:54%;animation-delay:-3.2s;animation-duration:7.4s;--s:0.89"></i><i style="left:54%;top:11%;animation-delay:-1.5s;animation-duration:10.9s;--s:0.85"></i><i style="left:17%;top:47%;animation-delay:-4.8s;animation-duration:5.6s;--s:0.95"></i><i style="left:71%;top:16%;animation-delay:-7.6s;animation-duration:8.7s;--s:0.56"></i></div>
+  <div class="in reveal">
+    <div class="eyebrow" data-f="kind"></div>
+    <div class="names"><span data-f="name1"></span><span class="amp" data-pair>&amp;</span><span data-f="name2" data-pair></span></div>
+    <div class="date" data-f="dots"></div>
+  </div>
+</header>
+
+<section>
+  <div class="eyebrow reveal">Шақыру</div>
+  <h2 class="reveal" data-f="greeting"></h2>
+  <p class="text reveal" id="invText"></p>
+  <svg class="sprig reveal" viewBox="0 0 120 24" aria-hidden="true" fill="none" stroke="#B8925A" stroke-width="1">
+    <path d="M4 12h44M72 12h44"/><path d="M60 4c-6 4-6 12 0 16 6-4 6-12 0-16z"/><path d="M52 12c-4-3-8-3-10 0 2 3 6 3 10 0zM68 12c4-3 8-3 10 0-2 3-6 3-10 0z"/>
+  </svg>
+</section>
+
+<section style="padding-top:8px">
+  <div class="eyebrow reveal">Тойға дейін</div>
+  <div class="countdown reveal" style="margin-top:20px">
+    <div><b id="cdD">0</b><span>күн</span></div>
+    <div><b id="cdH">0</b><span>сағат</span></div>
+    <div><b id="cdM">0</b><span>минут</span></div>
+    <div><b id="cdS">0</b><span>секунд</span></div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="photo"></div>
+  <div class="in">
+    <div class="eyebrow reveal">Қашан &amp; қайда</div>
+    <div class="big reveal" data-f="fullDate"></div>
+    <div class="muted reveal"><span data-f="weekday"></span>, сағат <span data-f="time"></span></div>
+    <div class="venue reveal" data-f="venue"></div>
+    <div class="muted reveal" data-f="address"></div>
+    <div class="row reveal">
+      <a class="btn light" data-map target="_blank" rel="noopener">Картадан ашу</a>
+      <button class="btn ghost" data-cal type="button">Күнтізбеге</button>
+    </div>
+  </div>
+</section>
+
+<section id="programSec">
+  <div class="eyebrow reveal">Кеш барысы</div>
+  <h2 class="reveal">Бағдарлама</h2>
+  <div class="timeline reveal" id="program"></div>
+</section>
+
+<section class="hosts" style="padding-top:8px">
+  <div class="eyebrow reveal">Той иелері</div>
+  <div class="who reveal" data-f="hosts" style="margin-top:14px"></div>
+</section>
+
+<section id="rsvp">
+  <div class="eyebrow reveal">Жауап беру</div>
+  <h2 class="reveal">Келесіз бе?</h2>
+  <p class="muted reveal" data-f="deadline" style="margin:-10px 0 22px"></p>
+  <form class="reveal" id="rsvpForm" autocomplete="on">
+    <label for="gName">Аты-жөніңіз</label>
+    <input id="gName" placeholder="Асқар мен Динара">
+    <label>Келесіз бе?</label>
+    <div class="seg" id="attend">
+      <button type="button" data-v="yes" class="on">Иә, келемін</button>
+      <button type="button" data-v="no">Келе алмаймын</button>
+    </div>
+    <div id="countBox">
+      <label>Неше адам?</label>
+      <div class="stepper">
+        <button type="button" id="minus" aria-label="Азайту">−</button>
+        <output id="guests">1</output>
+        <button type="button" id="plus" aria-label="Көбейту">+</button>
+      </div>
+    </div>
+    <label for="gWish">Тілегіңіз</label>
+    <textarea id="gWish" rows="2" placeholder="Ақ тілегіңізді жазыңыз..."></textarea>
+    <button class="btn gold" type="submit">WhatsApp арқылы жіберу</button>
+  </form>
+</section>
+
+<footer>
+  <div class="photo"></div>
+  <div class="in">
+    <div class="eyebrow" style="color:var(--gold-2)">Сіздерді күтеміз</div>
+    <div class="names"><span data-f="name1"></span><span data-pair> <span class="amp">&amp;</span> </span><span data-f="name2" data-pair></span></div>
+  </div>
+</footer>
+
+<button class="cta" id="cta" type="button">Келетініңізді растаңыз <i>Растау</i></button>
+<button class="music" id="musicBtn" aria-label="Музыка">♫</button>
+<div class="toast" id="toast"></div>
+
+<script>
+// ================================================================
+//  ТАПСЫРЫС БЕРУШІНІҢ ДЕРЕКТЕРІ — тек осы бөлікті өзгертесіз
+// ================================================================
+const INVITE = {
+  kind: "Үйлену тойы",
+  name1: "Ержан",
+  name2: "Айгерім",
+  note: "",
+  date: "2027-06-19T18:00:00+05:00",       // күні, уақыты, Қазақстан уақыты
+  greeting: "Құрметті ағайын-туыс, дос-жаран!",
+  text: "Сіздерді ұлымыз <b>Ержан</b> мен келініміз <b>Айгерімнің</b> шаңырақ көтеру тойына арналған салтанатты ақ дастарханымыздың қадірлі қонағы болуға шақырамыз!",
+  venue: "«Grand Ballroom» той залы",
+  address: "Астана қ., Қабанбай батыр даңғылы, 11",
+  mapUrl: "https://2gis.kz/search/" + encodeURIComponent("Астана қ., Қабанбай батыр даңғылы, 11"),
+  program: [
+    ["17:30", "Қонақтарды қарсы алу"],
+    ["18:00", "Беташар"],
+    ["19:00", "Той басталады"],
+    ["23:00", "Тойдың соңы"],
+  ],
+  hosts: "Сәрсенбаевтар әулеті",
+  rsvpPhone: "",                            // жауаптар келетін WhatsApp нөмірі (мысалы 77011234567)
+  rsvpDeadline: "1 маусымға дейін растауыңызды сұраймыз",
+  photo: "img/sakina.jpg",                 // фон суреті: жұптың өз суреті болса, соның сілтемесі
+  music: "",                                // mp3 файлдың сілтемесі, болмаса бос
+};
+// ================================================================
+</script>
+<script>
+(function () {
+  const $ = (id) => document.getElementById(id);
+  const MONTHS = ["қаңтар", "ақпан", "наурыз", "сәуір", "мамыр", "маусым", "шілде", "тамыз", "қыркүйек", "қазан", "қараша", "желтоқсан"];
+  const WEEKDAYS = ["жексенбі", "дүйсенбі", "сейсенбі", "сәрсенбі", "бейсенбі", "жұма", "сенбі"];
+  const pad = (n) => String(n).padStart(2, "0");
+  const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+  const when = new Date(INVITE.date);
+  const local = new Date(when.getTime() + 5 * 3600e3);   // Kazakhstan time on every phone
+  const day = local.getUTCDate(), mon = local.getUTCMonth(), year = local.getUTCFullYear();
+  const plain = INVITE.name2 ? `${INVITE.name1} & ${INVITE.name2}` : INVITE.name1;
+  const dots = `${pad(day)}.${pad(mon + 1)}.${year}`;
+  const F = {
+    name1: INVITE.name1, name2: INVITE.name2, plain, kind: INVITE.kind, note: INVITE.note, day, month: MONTHS[mon], year, dots,
+    fullDate: `${day} ${MONTHS[mon]} ${year} ж.`, weekday: WEEKDAYS[local.getUTCDay()],
+    time: `${pad(local.getUTCHours())}:${pad(local.getUTCMinutes())}`,
+    venue: INVITE.venue, address: INVITE.address, hosts: INVITE.hosts, greeting: INVITE.greeting, deadline: INVITE.rsvpDeadline,
+  };
+  document.title = `${plain} — ${INVITE.kind}`;
+  document.querySelectorAll("[data-f]").forEach((el) => { el.textContent = F[el.dataset.f] ?? ""; });
+  if (!INVITE.name2) document.querySelectorAll("[data-pair]").forEach((el) => el.remove());
+  if (!INVITE.note) document.querySelectorAll("[data-note]").forEach((el) => el.remove());
+  $("invText").innerHTML = INVITE.text;   // owner-written text, may contain <b>
+  if (INVITE.photo) document.documentElement.style.setProperty("--photo", `url("${INVITE.photo}")`);
+  document.querySelectorAll("[data-map]").forEach((a) => a.href = INVITE.mapUrl);
+  if (INVITE.program && INVITE.program.length) {
+    $("program").innerHTML = INVITE.program.map(([t, p]) => `<div class="tl"><time>${esc(t)}</time><p>${esc(p)}</p></div>`).join("");
+  } else $("programSec").remove();
+
+  // ---------- cover / music ----------
+  let audio = null;
+  if (INVITE.music) {
+    audio = new Audio(INVITE.music); audio.loop = true;
+    $("musicBtn").style.display = "block";
+    $("musicBtn").onclick = () => {
+      if (audio.paused) { audio.play().catch(() => {}); $("musicBtn").classList.add("on"); }
+      else { audio.pause(); $("musicBtn").classList.remove("on"); }
+    };
+  }
+  $("openBtn").onclick = () => {
+    $("cover").classList.add("gone");
+    document.body.classList.remove("locked");
+    if (audio) audio.play().then(() => $("musicBtn").classList.add("on")).catch(() => {});
+    setTimeout(revealVisible, 300);
+  };
+
+  // ---------- countdown ----------
+  function tick() {
+    let s = Math.max(0, Math.floor((when - Date.now()) / 1000));
+    $("cdD").textContent = Math.floor(s / 86400); s %= 86400;
+    $("cdH").textContent = Math.floor(s / 3600); s %= 3600;
+    $("cdM").textContent = Math.floor(s / 60);
+    $("cdS").textContent = s % 60;
+  }
+  tick(); setInterval(tick, 1000);
+
+  // ---------- calendar (.ics) ----------
+  document.querySelectorAll("[data-cal]").forEach((b) => b.onclick = () => {
+    const fmt = (dt) => dt.toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, "");
+    const end = new Date(when.getTime() + 5 * 3600e3);
+    const ics = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//toi//kk", "BEGIN:VEVENT",
+      `UID:${when.getTime()}@toi`, `DTSTAMP:${fmt(new Date())}`, `DTSTART:${fmt(when)}`, `DTEND:${fmt(end)}`,
+      `SUMMARY:${plain} — ${INVITE.kind}`, `LOCATION:${INVITE.venue}, ${INVITE.address}`,
+      "BEGIN:VALARM", "TRIGGER:-P1D", "ACTION:DISPLAY", "DESCRIPTION:Ертең той!", "END:VALARM",
+      "END:VEVENT", "END:VCALENDAR"].join("\r\n");
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([ics], { type: "text/calendar" }));
+    a.download = "toi.ics"; document.body.appendChild(a); a.click(); a.remove();
+  });
+
+  // ---------- RSVP via WhatsApp ----------
+  let attend = "yes", guests = 1;
+  document.querySelectorAll("#attend button").forEach((b) => b.onclick = () => {
+    attend = b.dataset.v;
+    document.querySelectorAll("#attend button").forEach((x) => x.classList.toggle("on", x === b));
+    $("countBox").style.display = attend === "yes" ? "" : "none";
+  });
+  $("minus").onclick = () => { guests = Math.max(1, guests - 1); $("guests").textContent = guests; };
+  $("plus").onclick = () => { guests = Math.min(20, guests + 1); $("guests").textContent = guests; };
+  $("rsvpForm").onsubmit = (e) => {
+    e.preventDefault();
+    const name = $("gName").value.trim();
+    if (!name) { $("gName").focus(); return toast("Аты-жөніңізді жазыңыз"); }
+    if (!INVITE.rsvpPhone) return toast("Бұл — үлгі шақырту. Нағыз шақыртуда жауап WhatsApp-қа келеді");
+    const wish = $("gWish").value.trim();
+    const lines = [`${plain} — ${INVITE.kind}`, `Аты-жөні: ${name}`,
+      attend === "yes" ? `✅ Келемін — ${guests} адам` : "❌ Келе алмаймын"];
+    if (wish) lines.push(`Тілек: ${wish}`);
+    window.open(`https://wa.me/${INVITE.rsvpPhone}?text=${encodeURIComponent(lines.join("\n"))}`, "_blank");
+  };
+  function toast(m) { const t = $("toast"); t.textContent = m; t.classList.add("show"); setTimeout(() => t.classList.remove("show"), 1800); }
+
+  // ---------- sticky RSVP button ----------
+  const cta = $("cta"), rs = $("rsvp");
+  let rsvpVisible = false;
+  const upd = () => cta.classList.toggle("show", !document.body.classList.contains("locked") && scrollY > innerHeight * 0.7 && !rsvpVisible);
+  if ("IntersectionObserver" in window) new IntersectionObserver(([e]) => { rsvpVisible = e.isIntersecting; upd(); }).observe(rs);
+  addEventListener("scroll", upd, { passive: true });
+  cta.onclick = () => rs.scrollIntoView({ behavior: "smooth" });
+
+  // ---------- scroll reveal ----------
+  const io = "IntersectionObserver" in window
+    ? new IntersectionObserver((es) => es.forEach((en) => { if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); } }), { threshold: 0.12 })
+    : null;
+  document.querySelectorAll(".reveal").forEach((el) => io ? io.observe(el) : el.classList.add("in"));
+  function revealVisible() {
+    document.querySelectorAll(".reveal").forEach((el) => { if (el.getBoundingClientRect().top < innerHeight) el.classList.add("in"); });
+  }
+})();
+</script>
+</body>
+</html>

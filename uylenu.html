@@ -1,0 +1,432 @@
+<!doctype html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0B2622">
+<title>Тойға шақыру</title>
+<meta property="og:title" content="Тойға шақыру">
+<meta property="og:description" content="Сіздерді тойымыздың қадірлі қонағы болуға шақырамыз!">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@200;300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0B2622; --bg-2: #12352F; --gold: #D8B97A; --gold-2: #F0DDB0; --cream: #F5EEDF;
+    --text: #E9E4D8; --muted: #9DB0A9; --glass: rgba(255,255,255,.055); --glass-line: rgba(255,255,255,.12);
+    --serif: "Cormorant Garamond", Georgia, serif; --sans: "Inter", -apple-system, Arial, sans-serif;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; color: var(--text); font: 15px/1.65 var(--sans); overflow-x: hidden; font-variant-numeric: lining-nums;
+    background-color: var(--bg);
+    background-image: radial-gradient(1200px 700px at 85% -10%, #1F5248 0%, transparent 60%),
+                      radial-gradient(900px 600px at -10% 110%, #173F38 0%, transparent 60%);
+    background-attachment: fixed; }
+  body.locked { overflow: hidden; height: 100vh; }
+  button, input, textarea, output { font-variant-numeric: lining-nums; }
+  body, button, input, textarea, output, text { font-feature-settings: "lnum" 1; }
+  /* film grain */
+  body::after { content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 100; opacity: .07; mix-blend-mode: overlay;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+
+  .eyebrow { font: 600 11px var(--sans); letter-spacing: .28em; text-transform: uppercase; color: var(--gold); }
+  .serif { font-family: var(--serif); }
+  .amp { font-family: var(--serif); font-style: italic; color: var(--gold); font-weight: 400; }
+
+  /* ---------- cover ---------- */
+  .cover { position: fixed; inset: 0; z-index: 50; display: flex; flex-direction: column; justify-content: space-between; align-items: center;
+    text-align: center; padding: calc(40px + env(safe-area-inset-top)) 24px calc(44px + env(safe-area-inset-bottom));
+    background: radial-gradient(120% 80% at 50% 0%, #1E4E45, var(--bg) 70%);
+    transition: transform 1s cubic-bezier(.7,0,.2,1), opacity 1s; }
+  .cover.gone { transform: translateY(-100%); opacity: .6; pointer-events: none; }
+  .cover .names { font: 400 clamp(56px, 17vw, 88px)/.95 var(--serif); color: var(--cream); letter-spacing: -.01em; }
+  .cover .names .amp { display: block; font-size: .6em; margin: 6px 0; }
+  .cover .date { font: 500 13px var(--sans); letter-spacing: .3em; color: var(--muted); margin-top: 22px; }
+  .open-btn { display: inline-flex; align-items: center; gap: 12px; border: 1px solid var(--glass-line); background: var(--glass);
+    backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); color: var(--cream); border-radius: 999px;
+    padding: 16px 26px; font: 600 14px var(--sans); letter-spacing: .04em; cursor: pointer; }
+  .open-btn i { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: var(--gold); color: var(--bg);
+    font-style: normal; font-size: 15px; animation: nudge 1.8s ease-in-out infinite; }
+  @keyframes nudge { 0%,100% { transform: translateX(0); } 50% { transform: translateX(4px); } }
+
+  /* ---------- hero ---------- */
+  .hero { position: relative; min-height: 100svh; display: flex; flex-direction: column; justify-content: flex-end;
+    padding: calc(28px + env(safe-area-inset-top)) 22px 40px; overflow: hidden; }
+  body.has-photo .hero::before { content: ""; position: absolute; inset: 0; background: var(--photo) center/cover no-repeat; }
+  body.has-photo .hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(11,38,34,.15) 30%, var(--bg) 96%); }
+  .hero > * { position: relative; z-index: 1; }
+  .hero .top { position: absolute; top: calc(26px + env(safe-area-inset-top)); left: 22px; right: 22px; display: flex; justify-content: space-between; }
+  .hero .names { font: 400 clamp(68px, 22vw, 128px)/.86 var(--serif); color: var(--cream); letter-spacing: -.02em; margin: 0; }
+  .hero .names span { display: block; }
+  .hero .names .amp { font-size: .55em; margin: 8px 0 4px 6px; }
+  .hero .sub { margin-top: 22px; display: flex; align-items: center; gap: 14px; color: var(--muted); font-size: 14px; }
+  .hero .sub::before { content: ""; width: 38px; height: 1px; background: var(--gold); }
+  .shanyrak { position: absolute; left: 50%; top: calc(60px + env(safe-area-inset-top)); width: min(340px, 90vw); transform: translateX(-50%);
+    z-index: 0 !important; opacity: .45; animation: rot 120s linear infinite; }
+  body.has-photo .shanyrak { display: none; }
+  @keyframes rot-c { to { transform: translateX(-50%) rotate(360deg); } }
+  .shanyrak { animation-name: rot-c; }
+  .badge { position: absolute; right: 14px; top: 46%; width: 132px; height: 132px; z-index: 1; animation: rot 22s linear infinite; }
+  .badge text { font: 600 11.5px var(--sans); letter-spacing: .12em; fill: var(--gold-2); }
+  .badge .c { font: 400 34px var(--serif); fill: var(--gold); animation: rot 22s linear infinite reverse; transform-origin: 100px 100px; }
+  @keyframes rot { to { transform: rotate(360deg); } }
+
+  /* ---------- marquee ---------- */
+  .marquee { overflow: hidden; background: var(--gold); color: var(--bg); padding: 12px 0; white-space: nowrap; }
+  .marquee .track { display: inline-flex; animation: slide 26s linear infinite; }
+  .marquee span { font: 500 italic 22px var(--serif); padding: 0 18px; }
+  .marquee b { font: 600 12px var(--sans); letter-spacing: .25em; text-transform: uppercase; padding: 0 18px; align-self: center; }
+  @keyframes slide { to { transform: translateX(-50%); } }
+
+  /* ---------- sections ---------- */
+  section { padding: 64px 22px; max-width: 560px; margin: 0 auto; }
+  h2 { font: 400 clamp(38px, 11vw, 52px)/1 var(--serif); color: var(--cream); margin: 10px 0 26px; letter-spacing: -.01em; }
+  h2 em { color: var(--gold); }
+  .quote { font: 400 26px/1.4 var(--serif); color: var(--cream); margin: 0; padding-left: 20px; border-left: 1px solid var(--gold); }
+  .quote b { font-style: italic; font-weight: 500; color: var(--gold-2); }
+  .muted { color: var(--muted); }
+
+  .glass { background: var(--glass); border: 1px solid var(--glass-line); border-radius: 26px;
+    backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); }
+  .bento { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .tile { padding: 20px; min-height: 140px; border-radius: 26px; display: flex; flex-direction: column; justify-content: space-between; }
+  .tile.wide { grid-column: span 2; }
+  .tile .label { font: 600 10px var(--sans); letter-spacing: .24em; text-transform: uppercase; color: var(--muted); }
+  .tile .num { font: 200 72px/0.9 var(--sans); letter-spacing: -.05em; color: var(--cream); }
+  .tile .num small { font-size: 22px; color: var(--gold); font-style: italic; margin-left: 6px; }
+  .tile .val { font: 200 46px/1 var(--sans); letter-spacing: -.04em; color: var(--cream); }
+  .tile .venue { font: 500 30px/1.1 var(--serif); color: var(--cream); margin: 14px 0 4px; }
+  .tile.gold { background: linear-gradient(140deg, var(--gold-2), var(--gold)); border: 0; color: var(--bg); }
+  .tile.gold .label { color: rgba(11,38,34,.6); }
+  .countdown { display: grid; grid-template-columns: repeat(4, 1fr); text-align: center; margin-top: 14px; }
+  .countdown div + div { border-left: 1px solid rgba(11,38,34,.18); }
+  .countdown b { display: block; font: 300 34px/1.1 var(--sans); letter-spacing: -.04em; }
+  .countdown span { font: 600 9.5px var(--sans); letter-spacing: .14em; text-transform: uppercase; opacity: .65; }
+  .row { display: flex; gap: 8px; margin-top: 18px; flex-wrap: wrap; }
+  .btn { flex: 1; display: inline-flex; align-items: center; justify-content: center; gap: 8px; text-decoration: none; cursor: pointer;
+    border-radius: 999px; padding: 14px 18px; font: 600 14px var(--sans); border: 1px solid transparent; white-space: nowrap; }
+  .btn.solid { background: var(--cream); color: var(--bg); }
+  .btn.line { background: transparent; color: var(--cream); border-color: var(--glass-line); }
+  .btn.goldbtn { background: var(--gold); color: var(--bg); width: 100%; padding: 17px; font-size: 15px; }
+  .btn:active { transform: scale(.98); }
+
+  .timeline .tl { display: grid; grid-template-columns: 92px 1fr; align-items: baseline; padding: 18px 0; border-top: 1px solid var(--glass-line); }
+  .timeline .tl:last-child { border-bottom: 1px solid var(--glass-line); }
+  .timeline time { font: 200 30px/1 var(--sans); letter-spacing: -.04em; color: var(--gold); }
+  .timeline p { margin: 0; font-size: 16px; color: var(--cream); }
+
+  .hosts { text-align: center; }
+  .hosts .who { font: italic 400 38px/1.15 var(--serif); color: var(--cream); }
+
+  form { padding: 24px 20px; }
+  label { display: block; font: 600 10.5px var(--sans); letter-spacing: .2em; text-transform: uppercase; color: var(--muted); margin: 18px 0 8px; }
+  form > label:first-child { margin-top: 0; }
+  input, textarea { width: 100%; background: rgba(0,0,0,.18); border: 1px solid var(--glass-line); border-radius: 16px; padding: 14px 16px;
+    font: 16px var(--sans); color: var(--cream); outline: none; }
+  input::placeholder, textarea::placeholder { color: #6F8780; }
+  input:focus, textarea:focus { border-color: var(--gold); }
+  .seg { display: grid; grid-template-columns: 1fr 1fr; background: rgba(0,0,0,.2); border-radius: 999px; padding: 4px; }
+  .seg button { border: 0; background: none; color: var(--muted); border-radius: 999px; padding: 12px 8px; font: 600 14px var(--sans); cursor: pointer; }
+  .seg button.on { background: var(--cream); color: var(--bg); }
+  .stepper { display: flex; align-items: center; justify-content: space-between; background: rgba(0,0,0,.18); border: 1px solid var(--glass-line);
+    border-radius: 999px; padding: 6px; }
+  .stepper button { width: 44px; height: 44px; border-radius: 50%; border: 0; background: var(--glass); color: var(--cream); font-size: 22px; cursor: pointer; }
+  .stepper output { font: 300 26px var(--sans); color: var(--cream); }
+  form .goldbtn { margin-top: 22px; }
+
+  footer { text-align: center; padding: 30px 22px calc(110px + env(safe-area-inset-bottom)); }
+  footer .names { font: 400 54px/1 var(--serif); color: var(--cream); }
+  footer .names .amp { font-size: .7em; }
+
+  .cta { position: fixed; left: 16px; right: 16px; bottom: calc(14px + env(safe-area-inset-bottom)); z-index: 30; max-width: 520px; margin: 0 auto;
+    display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 10px 10px 20px;
+    transform: translateY(140%); transition: transform .45s cubic-bezier(.2,.9,.2,1); cursor: pointer; border: 0; width: auto; color: var(--cream); font: 600 14px var(--sans); }
+  .cta.show { transform: none; }
+  .cta i { font-style: normal; background: var(--gold); color: var(--bg); border-radius: 999px; padding: 10px 16px; }
+
+  .music { position: fixed; right: 16px; top: calc(16px + env(safe-area-inset-top)); z-index: 31; width: 44px; height: 44px; border-radius: 50%;
+    color: var(--gold-2); font-size: 18px; cursor: pointer; display: none; }
+  .music.on { animation: rot 5s linear infinite; }
+
+  .reveal { opacity: 0; transform: translateY(28px); filter: blur(6px); transition: opacity 1s ease, transform 1s cubic-bezier(.2,.8,.2,1), filter 1s; }
+  .reveal.in { opacity: 1; transform: none; filter: none; }
+  @media (prefers-reduced-motion: reduce) {
+    .reveal { opacity: 1; transform: none; filter: none; transition: none; }
+    .badge, .badge .c, .marquee .track, .open-btn i, .music.on { animation: none; }
+  }
+  .toast { position: fixed; left: 50%; top: calc(20px + env(safe-area-inset-top)); transform: translateX(-50%); background: var(--cream); color: var(--bg);
+    padding: 10px 16px; border-radius: 12px; font-size: 14px; opacity: 0; transition: opacity .3s; z-index: 60; pointer-events: none; }
+  .toast.show { opacity: 1; }
+</style>
+</head>
+<body class="locked">
+
+<div class="cover" id="cover">
+  <div class="eyebrow">Сіз шақырылдыңыз</div>
+  <div>
+    <div class="names"><span data-f="name1"></span><span class="amp" data-pair>&amp;</span><span data-f="name2" data-pair></span></div>
+    <div class="date" data-f="dots"></div>
+  </div>
+  <button class="open-btn" id="openBtn">Шақыртуды ашу <i>→</i></button>
+</div>
+
+<header class="hero">
+  <div class="top"><span class="eyebrow" data-f="kind"></span><span class="eyebrow" data-f="year"></span></div>
+  <!-- шаңырақ seen from below, drawn in thin gold lines -->
+  <svg class="shanyrak" viewBox="0 0 200 200" aria-hidden="true" fill="none" stroke="#D8B97A">
+    <path stroke-width=".5" opacity=".55" d="M154.0 100.0L197.0 100.0M153.5 107.0L196.2 112.7M152.2 114.0L193.7 125.1M149.9 120.7L189.6 137.1M146.8 127.0L184.0 148.5M142.8 132.9L177.0 159.0M138.2 138.2L168.6 168.6M132.9 142.8L159.0 177.0M127.0 146.8L148.5 184.0M120.7 149.9L137.1 189.6M114.0 152.2L125.1 193.7M107.0 153.5L112.7 196.2M100.0 154.0L100.0 197.0M93.0 153.5L87.3 196.2M86.0 152.2L74.9 193.7M79.3 149.9L62.9 189.6M73.0 146.8L51.5 184.0M67.1 142.8L41.0 177.0M61.8 138.2L31.4 168.6M57.2 132.9L23.0 159.0M53.2 127.0L16.0 148.5M50.1 120.7L10.4 137.1M47.8 114.0L6.3 125.1M46.5 107.0L3.8 112.7M46.0 100.0L3.0 100.0M46.5 93.0L3.8 87.3M47.8 86.0L6.3 74.9M50.1 79.3L10.4 62.9M53.2 73.0L16.0 51.5M57.2 67.1L23.0 41.0M61.8 61.8L31.4 31.4M67.1 57.2L41.0 23.0M73.0 53.2L51.5 16.0M79.3 50.1L62.9 10.4M86.0 47.8L74.9 6.3M93.0 46.5L87.3 3.8M100.0 46.0L100.0 3.0M107.0 46.5L112.7 3.8M114.0 47.8L125.1 6.3M120.7 50.1L137.1 10.4M127.0 53.2L148.5 16.0M132.9 57.2L159.0 23.0M138.2 61.8L168.6 31.4M142.8 67.1L177.0 41.0M146.8 73.0L184.0 51.5M149.9 79.3L189.6 62.9M152.2 86.0L193.7 74.9M153.5 93.0L196.2 87.3"/>
+    <circle cx="100" cy="100" r="52" stroke-width="1.4"/><circle cx="100" cy="100" r="46" stroke-width=".7"/>
+    <clipPath id="inside"><circle cx="100" cy="100" r="46"/></clipPath>
+    <g clip-path="url(#inside)" stroke-width="1.1">
+      <path d="M80 50 Q74 100 80 150M100 50V150M120 50 Q126 100 120 150"/>
+      <path d="M50 80 Q100 74 150 80M50 100H150M50 120 Q100 126 150 120"/>
+    </g>
+  </svg>
+  <svg class="badge" viewBox="0 0 200 200" aria-hidden="true">
+    <defs><path id="circ" d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0"/></defs>
+    <text><textPath href="#circ" textLength="488" lengthAdjust="spacing" data-f="badge"></textPath></text>
+    <text class="c" x="100" y="111" text-anchor="middle">✦</text>
+  </svg>
+  <h1 class="names reveal"><span data-f="name1"></span><span class="amp" data-pair>&amp;</span><span data-f="name2" data-pair></span></h1>
+  <div class="sub reveal"><span data-f="fullDate"></span></div>
+</header>
+
+<div class="marquee" aria-hidden="true"><div class="track" id="marquee"></div></div>
+
+<section>
+  <div class="eyebrow reveal">Шақыру</div>
+  <h2 class="reveal" data-f="greeting"></h2>
+  <p class="quote reveal" id="invText"></p>
+</section>
+
+<section>
+  <div class="eyebrow reveal">Мерзімі мен орны</div>
+  <h2 class="reveal">Қашан <em>&amp;</em> қайда</h2>
+  <div class="bento">
+    <div class="tile glass reveal">
+      <span class="label">Күні</span>
+      <div><div class="num"><span data-f="day"></span></div><div class="muted"><span data-f="month"></span>, <span data-f="year"></span></div></div>
+    </div>
+    <div class="tile glass reveal">
+      <span class="label">Уақыты</span>
+      <div><div class="val" data-f="time"></div><div class="muted" data-f="weekday"></div></div>
+    </div>
+    <div class="tile glass wide reveal">
+      <span class="label">Мекенжай</span>
+      <div class="venue" data-f="venue"></div>
+      <div class="muted" data-f="address"></div>
+      <div class="row">
+        <a class="btn solid" data-map target="_blank" rel="noopener">Картадан ашу ↗</a>
+        <button class="btn line" data-cal type="button">Күнтізбеге қосу</button>
+      </div>
+    </div>
+    <div class="tile gold wide reveal">
+      <span class="label">Тойға дейін</span>
+      <div class="countdown">
+        <div><b id="cdD">0</b><span>күн</span></div>
+        <div><b id="cdH">0</b><span>сағат</span></div>
+        <div><b id="cdM">0</b><span>минут</span></div>
+        <div><b id="cdS">0</b><span>секунд</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="programSec">
+  <div class="eyebrow reveal">Кеш барысы</div>
+  <h2 class="reveal">Бағдарлама</h2>
+  <div class="timeline reveal" id="program"></div>
+</section>
+
+<section class="hosts">
+  <div class="eyebrow reveal">Той иелері</div>
+  <div class="who reveal" data-f="hosts" style="margin-top:14px"></div>
+</section>
+
+<section id="rsvp">
+  <div class="eyebrow reveal">RSVP</div>
+  <h2 class="reveal">Келетініңізді <em>растаңыз</em></h2>
+  <p class="muted reveal" data-f="deadline" style="margin:-12px 0 20px"></p>
+  <form class="glass reveal" id="rsvpForm" autocomplete="on">
+    <label for="gName">Аты-жөніңіз</label>
+    <input id="gName" placeholder="Мысалы: Асқар мен Динара">
+    <label>Келесіз бе?</label>
+    <div class="seg" id="attend">
+      <button type="button" data-v="yes" class="on">Иә, келемін</button>
+      <button type="button" data-v="no">Келе алмаймын</button>
+    </div>
+    <div id="countBox">
+      <label>Неше адам?</label>
+      <div class="stepper">
+        <button type="button" id="minus" aria-label="Азайту">−</button>
+        <output id="guests">1</output>
+        <button type="button" id="plus" aria-label="Көбейту">+</button>
+      </div>
+    </div>
+    <label for="gWish">Тілегіңіз</label>
+    <textarea id="gWish" rows="3" placeholder="Жас жұбайларға тілек..."></textarea>
+    <button class="btn goldbtn" type="submit">WhatsApp арқылы жіберу</button>
+  </form>
+</section>
+
+<footer>
+  <div class="eyebrow">Сіздерді күтеміз</div>
+  <div class="names" style="margin-top:14px"><span data-f="name1"></span> <span class="amp" data-pair>&amp;</span> <span data-f="name2" data-pair></span></div>
+</footer>
+
+<button class="cta glass" id="cta" type="button">Келетініңізді растаңыз <i>Растау</i></button>
+<button class="music glass" id="musicBtn" aria-label="Музыка">♫</button>
+<div class="toast" id="toast"></div>
+
+<script>
+// ================================================================
+//  ТАПСЫРЫС БЕРУШІНІҢ ДЕРЕКТЕРІ — тек осы бөлікті өзгертесіз
+// ================================================================
+const INVITE = {
+  kind: "Үйлену тойы",
+  name1: "Ержан",
+  name2: "Айгерім",
+  note: "",
+  date: "2027-06-19T18:00:00+05:00",       // күні, уақыты, Қазақстан уақыты
+  greeting: "Құрметті ағайын-туыс, дос-жаран!",
+  text: "Сіздерді ұлымыз <b>Ержан</b> мен келініміз <b>Айгерімнің</b> шаңырақ көтеру тойына арналған салтанатты ақ дастарханымыздың қадірлі қонағы болуға шақырамыз!",
+  venue: "«Алтын Сарай» мейрамханасы",
+  address: "Алматы қ., Абай даңғылы, 10",
+  mapUrl: "https://2gis.kz/almaty/search/%D0%90%D0%B1%D0%B0%D0%B9%20%D0%B4%D0%B0%D2%A3%D2%93%D1%8B%D0%BB%D1%8B%2010",
+  program: [
+    ["17:30", "Қонақтарды қарсы алу"],
+    ["18:00", "Беташар"],
+    ["19:00", "Той басталады"],
+    ["23:00", "Тойдың соңы"],
+  ],
+  hosts: "Сәрсенбаевтар әулеті",
+  rsvpPhone: "",                            // жауаптар келетін WhatsApp нөмірі (мысалы 77011234567)
+  rsvpDeadline: "1 маусымға дейін растауыңызды сұраймыз",
+  photo: "",                                // жұптың суреті (сілтеме немесе файл аты), болмаса бос
+  music: "",                                // mp3 файлдың сілтемесі, болмаса бос
+};
+// ================================================================
+</script>
+<script>
+(function () {
+  const $ = (id) => document.getElementById(id);
+  const MONTHS = ["қаңтар", "ақпан", "наурыз", "сәуір", "мамыр", "маусым", "шілде", "тамыз", "қыркүйек", "қазан", "қараша", "желтоқсан"];
+  const WEEKDAYS = ["жексенбі", "дүйсенбі", "сейсенбі", "сәрсенбі", "бейсенбі", "жұма", "сенбі"];
+  const pad = (n) => String(n).padStart(2, "0");
+  const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+  const when = new Date(INVITE.date);
+  const local = new Date(when.getTime() + 5 * 3600e3);   // Kazakhstan time on every phone
+  const day = local.getUTCDate(), mon = local.getUTCMonth(), year = local.getUTCFullYear();
+  const plain = INVITE.name2 ? `${INVITE.name1} & ${INVITE.name2}` : INVITE.name1;
+  const dots = `${pad(day)}.${pad(mon + 1)}.${year}`;
+  const F = {
+    name1: INVITE.name1, name2: INVITE.name2, plain, kind: INVITE.kind, note: INVITE.note, day, month: MONTHS[mon], year, dots,
+    fullDate: `${day} ${MONTHS[mon]} ${year} ж.`, weekday: WEEKDAYS[local.getUTCDay()],
+    time: `${pad(local.getUTCHours())}:${pad(local.getUTCMinutes())}`,
+    venue: INVITE.venue, address: INVITE.address, hosts: INVITE.hosts, greeting: INVITE.greeting, deadline: INVITE.rsvpDeadline,
+    badge: `${INVITE.kind} ✦ ${dots} ✦ ${INVITE.kind} ✦ ${dots} ✦ `.toUpperCase(),
+  };
+  document.title = `${plain} — ${INVITE.kind}`;
+  document.querySelectorAll("[data-f]").forEach((el) => { el.textContent = F[el.dataset.f] ?? ""; });
+  if (!INVITE.name2) document.querySelectorAll("[data-pair]").forEach((el) => el.remove());
+  if (!INVITE.note) document.querySelectorAll("[data-note]").forEach((el) => el.remove());
+  $("invText").innerHTML = INVITE.text;   // owner-written text, may contain <b>
+  if (INVITE.photo) {
+    document.body.classList.add("has-photo");
+    document.documentElement.style.setProperty("--photo", `url("${INVITE.photo}")`);
+  }
+  document.querySelectorAll("[data-map]").forEach((a) => a.href = INVITE.mapUrl);
+  if (INVITE.program && INVITE.program.length) {
+    $("program").innerHTML = INVITE.program.map(([t, p]) => `<div class="tl"><time>${esc(t)}</time><p>${esc(p)}</p></div>`).join("");
+  } else $("programSec").remove();
+  const mq = $("marquee");
+  if (mq) {
+    const unit = `<span>${esc(plain)}</span><b>${esc(dots)}</b><span>✦</span><b>${esc(INVITE.kind)}</b><span>✦</span>`;
+    mq.innerHTML = unit.repeat(6);
+  }
+
+  // ---------- cover / music ----------
+  let audio = null;
+  if (INVITE.music) {
+    audio = new Audio(INVITE.music); audio.loop = true;
+    $("musicBtn").style.display = "grid";
+    $("musicBtn").onclick = () => {
+      if (audio.paused) { audio.play().catch(() => {}); $("musicBtn").classList.add("on"); }
+      else { audio.pause(); $("musicBtn").classList.remove("on"); }
+    };
+  }
+  $("openBtn").onclick = () => {
+    $("cover").classList.add("gone");
+    document.body.classList.remove("locked");
+    if (audio) audio.play().then(() => $("musicBtn").classList.add("on")).catch(() => {});
+    setTimeout(revealVisible, 350);
+  };
+
+  // ---------- countdown ----------
+  function tick() {
+    let s = Math.max(0, Math.floor((when - Date.now()) / 1000));
+    $("cdD").textContent = Math.floor(s / 86400); s %= 86400;
+    $("cdH").textContent = Math.floor(s / 3600); s %= 3600;
+    $("cdM").textContent = Math.floor(s / 60);
+    $("cdS").textContent = s % 60;
+  }
+  tick(); setInterval(tick, 1000);
+
+  // ---------- calendar (.ics) ----------
+  document.querySelectorAll("[data-cal]").forEach((b) => b.onclick = () => {
+    const fmt = (dt) => dt.toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, "");
+    const end = new Date(when.getTime() + 5 * 3600e3);
+    const ics = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//toi//kk", "BEGIN:VEVENT",
+      `UID:${when.getTime()}@toi`, `DTSTAMP:${fmt(new Date())}`, `DTSTART:${fmt(when)}`, `DTEND:${fmt(end)}`,
+      `SUMMARY:${plain} — ${INVITE.kind}`, `LOCATION:${INVITE.venue}, ${INVITE.address}`,
+      "BEGIN:VALARM", "TRIGGER:-P1D", "ACTION:DISPLAY", "DESCRIPTION:Ертең той!", "END:VALARM",
+      "END:VEVENT", "END:VCALENDAR"].join("\r\n");
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([ics], { type: "text/calendar" }));
+    a.download = "toi.ics"; document.body.appendChild(a); a.click(); a.remove();
+  });
+
+  // ---------- RSVP via WhatsApp ----------
+  let attend = "yes", guests = 1;
+  document.querySelectorAll("#attend button").forEach((b) => b.onclick = () => {
+    attend = b.dataset.v;
+    document.querySelectorAll("#attend button").forEach((x) => x.classList.toggle("on", x === b));
+    $("countBox").style.display = attend === "yes" ? "" : "none";
+  });
+  $("minus").onclick = () => { guests = Math.max(1, guests - 1); $("guests").textContent = guests; };
+  $("plus").onclick = () => { guests = Math.min(20, guests + 1); $("guests").textContent = guests; };
+  $("rsvpForm").onsubmit = (e) => {
+    e.preventDefault();
+    const name = $("gName").value.trim();
+    if (!name) { $("gName").focus(); return toast("Аты-жөніңізді жазыңыз"); }
+    if (!INVITE.rsvpPhone) return toast("Бұл — үлгі шақырту. Нағыз шақыртуда жауап WhatsApp-қа келеді");
+    const wish = $("gWish").value.trim();
+    const lines = [`${plain} — ${INVITE.kind}`, `Аты-жөні: ${name}`,
+      attend === "yes" ? `✅ Келемін — ${guests} адам` : "❌ Келе алмаймын"];
+    if (wish) lines.push(`Тілек: ${wish}`);
+    window.open(`https://wa.me/${INVITE.rsvpPhone}?text=${encodeURIComponent(lines.join("\n"))}`, "_blank");
+  };
+  function toast(m) { const t = $("toast"); t.textContent = m; t.classList.add("show"); setTimeout(() => t.classList.remove("show"), 1800); }
+
+  // ---------- sticky RSVP button ----------
+  const cta = $("cta"), rs = $("rsvp");
+  let rsvpVisible = false;
+  const upd = () => cta.classList.toggle("show", !document.body.classList.contains("locked") && scrollY > innerHeight * 0.7 && !rsvpVisible);
+  if ("IntersectionObserver" in window) new IntersectionObserver(([e]) => { rsvpVisible = e.isIntersecting; upd(); }).observe(rs);
+  addEventListener("scroll", upd, { passive: true });
+  cta.onclick = () => rs.scrollIntoView({ behavior: "smooth" });
+
+  // ---------- scroll reveal ----------
+  const io = "IntersectionObserver" in window
+    ? new IntersectionObserver((es) => es.forEach((en) => { if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); } }), { threshold: 0.12 })
+    : null;
+  document.querySelectorAll(".reveal").forEach((el) => io ? io.observe(el) : el.classList.add("in"));
+  function revealVisible() {
+    document.querySelectorAll(".reveal").forEach((el) => { if (el.getBoundingClientRect().top < innerHeight) el.classList.add("in"); });
+  }
+})();
+</script>
+</body>
+</html>
