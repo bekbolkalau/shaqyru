@@ -321,6 +321,7 @@ const INVITE = {
   ],
   hosts: "Сәрсенбаевтар әулеті",
   rsvpPhone: "",                            // жауаптар келетін WhatsApp нөмірі (мысалы 77011234567)
+  rsvpId: "",                               // жауаптар тізімінің аты (конструктор өзі қояды)
   rsvpDeadline: "13 маусымға дейін растауыңызды сұраймыз",
   photo: "img/saukele.jpg",                 // фон суреті: өз суретіңіз болса, соның сілтемесі
   music: "",                                // mp3 файлдың сілтемесі, болмаса бос
@@ -329,6 +330,8 @@ const INVITE = {
 </script>
 <script>
 (function () {
+  // Google Sheets-ке жауап жазатын скрипттің мекенжайы
+  const RSVP_API = "https://script.google.com/macros/s/AKfycbwEYehQ2gOMG8HS85r8WZHnw2jGYBOOPNVV1dp2gx8WVO_Xq_noWxwpOIaj8K7yHqxE9Q/exec";
   const $ = (id) => document.getElementById(id);
   const MONTHS = ["қаңтар", "ақпан", "наурыз", "сәуір", "мамыр", "маусым", "шілде", "тамыз", "қыркүйек", "қазан", "қараша", "желтоқсан"];
   const WEEKDAYS = ["жексенбі", "дүйсенбі", "сейсенбі", "сәрсенбі", "бейсенбі", "жұма", "сенбі"];
@@ -407,17 +410,34 @@ const INVITE = {
   });
   $("minus").onclick = () => { guests = Math.max(1, guests - 1); $("guests").textContent = guests; };
   $("plus").onclick = () => { guests = Math.min(20, guests + 1); $("guests").textContent = guests; };
-  $("rsvpForm").onsubmit = (e) => {
+  $("rsvpForm").onsubmit = async (e) => {
     e.preventDefault();
     const name = $("gName").value.trim();
     if (!name) { $("gName").focus(); return toast("Аты-жөніңізді жазыңыз"); }
-    if (!INVITE.rsvpPhone) return toast("Бұл — үлгі шақырту. Нағыз шақыртуда жауап WhatsApp-қа келеді");
     const wish = $("gWish").value.trim();
+    // answers go straight to the host's guest list when the invitation has an id
+    if (RSVP_API && INVITE.rsvpId) {
+      const btn = e.target.querySelector("[type=submit]"), label = btn.textContent;
+      btn.disabled = true; btn.textContent = "Жіберілуде...";
+      try {
+        const r = await fetch(RSVP_API, { method: "POST", body: JSON.stringify({ id: INVITE.rsvpId, name, attend, guests, wish }) });
+        if (!(await r.json()).ok) throw new Error("rejected");
+        e.target.innerHTML = `<div style="text-align:center;padding:18px 4px"><div style="font-size:44px">${attend === "yes" ? "🎉" : "🤍"}</div>
+          <p style="font-size:18px;margin:10px 0 4px"><b>Рахмет, ${esc(name)}!</b></p>
+          <p style="margin:0;opacity:.75">${attend === "yes" ? "Жауабыңыз той иелеріне жетті. Тойда кездескенше!" : "Жауабыңыз той иелеріне жетті."}</p></div>`;
+      } catch (err) {
+        btn.disabled = false; btn.textContent = label;
+        toast("Жіберілмеді — интернетті тексеріп, қайта басыңыз");
+      }
+      return;
+    }
+    if (!INVITE.rsvpPhone) return toast("Бұл — үлгі шақырту. Нағыз шақыртуда жауап той иелеріне жетеді");
     const lines = [`${plain} — ${INVITE.kind}`, `Аты-жөні: ${name}`,
       attend === "yes" ? `✅ Келемін — ${guests} адам` : "❌ Келе алмаймын"];
     if (wish) lines.push(`Тілек: ${wish}`);
     window.open(`https://wa.me/${INVITE.rsvpPhone}?text=${encodeURIComponent(lines.join("\n"))}`, "_blank");
   };
+  if (RSVP_API && INVITE.rsvpId) $("rsvpForm").querySelector("[type=submit]").textContent = "Жауапты жіберу";
   function toast(m) { const t = $("toast"); t.textContent = m; t.classList.add("show"); setTimeout(() => t.classList.remove("show"), 1800); }
 
   // ---------- sticky RSVP button ----------
