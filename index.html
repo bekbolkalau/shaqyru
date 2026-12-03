@@ -3,17 +3,38 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Электронды шақырту — дизайндар</title>
+<title>Электронды шақырту — дизайндар мен бағалар</title>
+<meta property="og:title" content="Тойға электронды шақырту 💌">
+<meta property="og:description" content="9 дизайн, қонақтар бір басумен растайды. Ашылу акциясы — 5 000 ₸-ден.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
-  :root { --bg: #F7F3EC; --ink: #23201D; --muted: #7A736B; --accent: #0F3B33; --line: #E6DDCF; }
+  :root { --bg: #F7F3EC; --ink: #23201D; --muted: #7A736B; --accent: #0F3B33; --gold: #C9A55C; --line: #E6DDCF; --wa: #1FA855; --sale: #B4472F; }
   * { box-sizing: border-box; }
   body { margin: 0; background: var(--bg); color: var(--ink); font-family: "Montserrat", Arial, sans-serif; }
-  header { text-align: center; padding: 48px 16px 24px; max-width: 720px; margin: 0 auto; }
+  header { text-align: center; padding: 48px 16px 20px; max-width: 720px; margin: 0 auto; }
   h1 { font-size: clamp(26px, 6vw, 40px); margin: 0 0 10px; font-weight: 800; letter-spacing: -.02em; }
   header p { color: var(--muted); margin: 0; line-height: 1.6; }
+
+  /* packages */
+  .promo { display: inline-block; margin: 18px 0 0; background: var(--sale); color: #fff; font-weight: 700; font-size: 13px;
+    padding: 7px 14px; border-radius: 999px; }
+  .packages { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; max-width: 1040px; margin: 0 auto; padding: 16px; }
+  .pack { background: #fff; border: 1px solid var(--line); border-radius: 20px; padding: 20px; display: flex; flex-direction: column; position: relative; }
+  .pack.best { border: 2px solid var(--gold); box-shadow: 0 16px 40px -24px rgba(15,59,51,.5); }
+  .pack .tag { position: absolute; top: -12px; left: 20px; background: var(--gold); color: #fff; font-size: 12px; font-weight: 800; padding: 4px 10px; border-radius: 999px; }
+  .pack h3 { margin: 0; font-size: 18px; }
+  .pack .old { color: var(--muted); text-decoration: line-through; font-size: 15px; margin-top: 10px; }
+  .pack .price { font-size: 34px; font-weight: 800; letter-spacing: -.02em; color: var(--accent); }
+  .pack ul { list-style: none; padding: 0; margin: 12px 0 18px; font-size: 14px; line-height: 1.5; flex: 1; }
+  .pack li { padding-left: 22px; position: relative; margin: 6px 0; }
+  .pack li::before { content: "✓"; position: absolute; left: 0; color: var(--wa); font-weight: 800; }
+  .btn-wa { display: inline-flex; align-items: center; justify-content: center; gap: 8px; text-decoration: none; background: var(--wa); color: #fff;
+    font-weight: 700; font-size: 14px; padding: 13px 18px; border-radius: 999px; border: 0; }
+  .btn-wa svg { width: 18px; height: 18px; fill: currentColor; }
+  .note { text-align: center; color: var(--muted); font-size: 13px; margin: 4px 16px 0; }
+
   .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 28px; max-width: 1040px;
     margin: 0 auto; padding: 16px 16px 40px; }
   .item { text-align: center; }
@@ -23,98 +44,169 @@
   /* render each design at real phone width, then shrink it into the frame */
   .phone iframe { width: 375px; height: 820px; border: 0; transform: scale(.611); transform-origin: 0 0; pointer-events: none; }
   .item h2 { font-size: 18px; margin: 18px 0 4px; }
-  .item .for { color: var(--muted); font-size: 14px; margin-bottom: 12px; }
-  .item a { display: inline-block; text-decoration: none; background: var(--accent); color: #fff; font-weight: 700; font-size: 14px;
-    padding: 12px 22px; border-radius: 999px; }
-  .group { text-align: center; font-size: 24px; margin: 28px 16px 4px; }
+  .item .for { color: var(--muted); font-size: 14px; }
+  .item .cost { margin: 8px 0 12px; font-weight: 800; color: var(--accent); }
+  .item .cost s { color: var(--muted); font-weight: 600; margin-right: 6px; }
+  .item .btns { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
+  .item a.view { display: inline-block; text-decoration: none; background: var(--accent); color: #fff; font-weight: 700; font-size: 14px;
+    padding: 12px 20px; border-radius: 999px; }
+  .item .btn-wa { padding: 12px 18px; }
+  .group { text-align: center; font-size: 24px; margin: 36px 16px 4px; }
   .group-sub { text-align: center; color: var(--muted); margin: 0 16px 8px; }
   .includes { max-width: 720px; margin: 0 auto 56px; padding: 0 16px; }
   .includes ul { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; }
   .includes li { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; font-size: 14px; }
   .includes h3 { text-align: center; font-size: 20px; margin: 0 0 16px; }
+  .float-wa { position: fixed; right: 16px; bottom: calc(16px + env(safe-area-inset-bottom)); z-index: 10; width: 58px; height: 58px; border-radius: 50%;
+    padding: 0; box-shadow: 0 8px 24px rgba(0,0,0,.25); }
+  .float-wa svg { width: 30px; height: 30px; }
+  [data-wa][hidden] { display: none !important; }
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="wa" viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 2s.8 2.3.9 2.5c.1.2 1.6 2.5 4 3.5 1.5.6 2.1.7 2.8.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></symbol>
+</svg>
+
 <header>
   <h1>Электронды шақырту</h1>
-  <p>Тойыңызға арналған жеке сайт-шақырту. Сілтемені WhatsApp-қа жібересіз — қонақтарыңыз телефоннан ашады.</p>
+  <p>Тойыңызға арналған жеке сайт-шақырту. Сілтемені WhatsApp-қа жібересіз — қонақтар бір басумен растайды, сіз кім келетінін көресіз.</p>
+  <span class="promo">🎉 Ашылу акциясы — 31 желтоқсанға дейін</span>
 </header>
+
+<div class="packages">
+  <div class="pack">
+    <h3>1 — Жеңіл</h3>
+    <div class="old">10 000 ₸</div>
+    <div class="price">5 000 ₸</div>
+    <ul><li>Минимал дизайн (3 түрі)</li><li>Қонақтар тізімі</li><li>2ГИС картасы, санағыш</li></ul>
+    <a class="btn-wa" data-wa="Сәлеметсіз бе! «Жеңіл» пакетті таңдадым (5 000 ₸) 💌"><svg><use href="#wa"/></svg>Таңдау</a>
+  </div>
+  <div class="pack best">
+    <span class="tag">Ең көп таңдалады</span>
+    <h3>2 — Фото</h3>
+    <div class="old">15 000 ₸</div>
+    <div class="price">8 000 ₸</div>
+    <ul><li>Фото-дизайн (6 түрі)</li><li>Анимация (көгершін, шам, жұлдыз…)</li><li>Қонақтар тізімі</li><li>2ГИС картасы, санағыш</li></ul>
+    <a class="btn-wa" data-wa="Сәлеметсіз бе! «Фото» пакетті таңдадым (8 000 ₸) 💌"><svg><use href="#wa"/></svg>Таңдау</a>
+  </div>
+  <div class="pack">
+    <h3>3 — Толық</h3>
+    <div class="old">25 000 ₸</div>
+    <div class="price">12 000 ₸</div>
+    <ul><li>Фото-дизайн</li><li>Сіздің суретіңіз</li><li>Сіздің әніңіз</li><li>Қонақтар тізімі</li></ul>
+    <a class="btn-wa" data-wa="Сәлеметсіз бе! «Толық» пакетті таңдадым (12 000 ₸) 💌"><svg><use href="#wa"/></svg>Таңдау</a>
+  </div>
+</div>
+<p class="note">Тұрақты баға 31 желтоқсаннан кейін күшіне енеді.</p>
 
 <h2 class="group">Фото дизайндар</h2>
 <p class="group-sub">Әдемі фото-фон және анимация. Өз суретіңізді де қоюға болады.</p>
-<div class="grid">
-  <div class="item">
+<div class="grid" data-pack="Фото" data-old="15 000" data-price="8 000">
+  <div class="item" data-name="Киіз үй">
     <div class="phone"><div class="screen"><iframe src="kiiz-ui.html" title="Киіз үй" loading="lazy"></iframe></div></div>
     <h2>Киіз үй</h2>
     <div class="for">Үйлену той — ұлттық стиль</div>
-    <a href="kiiz-ui.html" target="_blank">Ашып көру</a>
+    <div class="btns"><a class="view" href="kiiz-ui.html" target="_blank">Ашып көру</a></div>
   </div>
-  <div class="item">
+  <div class="item" data-name="Сақина">
     <div class="phone"><div class="screen"><iframe src="sakina.html" title="Сақина" loading="lazy"></iframe></div></div>
     <h2>Сақина</h2>
     <div class="for">Үйлену той — нәзік, гүлді</div>
-    <a href="sakina.html" target="_blank">Ашып көру</a>
+    <div class="btns"><a class="view" href="sakina.html" target="_blank">Ашып көру</a></div>
   </div>
-  <div class="item">
+  <div class="item" data-name="Жұлдызды түн">
     <div class="phone"><div class="screen"><iframe src="zhuldyzdy-tun.html" title="Жұлдызды түн" loading="lazy"></iframe></div></div>
     <h2>Жұлдызды түн</h2>
     <div class="for">Үйлену той — кешкі той</div>
-    <a href="zhuldyzdy-tun.html" target="_blank">Ашып көру</a>
+    <div class="btns"><a class="view" href="zhuldyzdy-tun.html" target="_blank">Ашып көру</a></div>
   </div>
-  <div class="item">
+  <div class="item" data-name="Ақ көгершін">
     <div class="phone"><div class="screen"><iframe src="kogershin.html" title="Ақ көгершін" loading="lazy"></iframe></div></div>
     <h2>Ақ көгершін</h2>
     <div class="for">Қыз ұзату, үйлену той</div>
-    <a href="kogershin.html" target="_blank">Ашып көру</a>
+    <div class="btns"><a class="view" href="kogershin.html" target="_blank">Ашып көру</a></div>
   </div>
-  <div class="item">
+  <div class="item" data-name="Сәукеле">
     <div class="phone"><div class="screen"><iframe src="saukele.html" title="Сәукеле" loading="lazy"></iframe></div></div>
     <h2>Сәукеле</h2>
     <div class="for">Беташар, келін түсіру</div>
-    <a href="saukele.html" target="_blank">Ашып көру</a>
+    <div class="btns"><a class="view" href="saukele.html" target="_blank">Ашып көру</a></div>
   </div>
-  <div class="item">
+  <div class="item" data-name="Құлыншақ">
     <div class="phone"><div class="screen"><iframe src="kulynshak.html" title="Құлыншақ" loading="lazy"></iframe></div></div>
     <h2>Құлыншақ</h2>
     <div class="for">Тұсаукесер, туған күн</div>
-    <a href="kulynshak.html" target="_blank">Ашып көру</a>
+    <div class="btns"><a class="view" href="kulynshak.html" target="_blank">Ашып көру</a></div>
   </div>
 </div>
 
 <h2 class="group">Минимал дизайндар</h2>
 <p class="group-sub">Жеңіл, таза стиль — суретсіз де әдемі.</p>
-<div class="grid">
-  <div class="item">
+<div class="grid" data-pack="Жеңіл" data-old="10 000" data-price="5 000">
+  <div class="item" data-name="Жасыл алтын">
     <div class="phone"><div class="screen"><iframe src="uylenu.html" title="Жасыл алтын" loading="lazy"></iframe></div></div>
     <h2>Жасыл алтын</h2>
     <div class="for">Үйлену той, беташар</div>
-    <a href="uylenu.html" target="_blank">Ашып көру</a>
+    <div class="btns"><a class="view" href="uylenu.html" target="_blank">Ашып көру</a></div>
   </div>
-  <div class="item">
+  <div class="item" data-name="Ақ гүл">
     <div class="phone"><div class="screen"><iframe src="kyz-uzatu.html" title="Ақ гүл" loading="lazy"></iframe></div></div>
     <h2>Ақ гүл</h2>
     <div class="for">Қыз ұзату, құда түсу</div>
-    <a href="kyz-uzatu.html" target="_blank">Ашып көру</a>
+    <div class="btns"><a class="view" href="kyz-uzatu.html" target="_blank">Ашып көру</a></div>
   </div>
-  <div class="item">
+  <div class="item" data-name="Балапан">
     <div class="phone"><div class="screen"><iframe src="tusaukeser.html" title="Балапан" loading="lazy"></iframe></div></div>
     <h2>Балапан</h2>
     <div class="for">Тұсаукесер, шілдехана, туған күн</div>
-    <a href="tusaukeser.html" target="_blank">Ашып көру</a>
+    <div class="btns"><a class="view" href="tusaukeser.html" target="_blank">Ашып көру</a></div>
   </div>
 </div>
 
 <section class="includes">
   <h3>Әр шақыртуда бар</h3>
   <ul>
+    <li>✅ Қонақтар бір басумен растайды</li>
+    <li>📊 Кім келетінін тізімнен көресіз</li>
     <li>⏳ Тойға дейінгі уақыт санағы</li>
     <li>📍 2ГИС картасы бір батырмамен</li>
     <li>🗓 Телефон күнтізбесіне еске салу</li>
-    <li>✅ Келетінін WhatsApp арқылы растау</li>
-    <li>🎵 Өз әніңізді қосуға болады</li>
-    <li>📷 Өз суретіңізді қоюға болады</li>
     <li>📋 Той бағдарламасы</li>
+    <li>📷 Өз суретіңіз (Толық пакет)</li>
+    <li>🎵 Өз әніңіз (Толық пакет)</li>
   </ul>
 </section>
+
+<a class="btn-wa float-wa" data-wa="Сәлеметсіз бе! Тойға шақырту туралы білгім келеді 💌" aria-label="WhatsApp-қа жазу"><svg><use href="#wa"/></svg></a>
+
+<script>
+(function () {
+  // WhatsApp number for orders: digits only, e.g. 77011234567
+  const WA = "77775007717";
+  const ok = /^7\d{10}$/.test(WA);
+
+  // price line and "choose" button under every design
+  document.querySelectorAll(".grid[data-pack]").forEach((grid) => {
+    grid.querySelectorAll(".item").forEach((item) => {
+      const cost = document.createElement("div");
+      cost.className = "cost";
+      cost.innerHTML = `<s>${grid.dataset.old} ₸</s>${grid.dataset.price} ₸`;
+      item.querySelector(".for").after(cost);
+      const a = document.createElement("a");
+      a.className = "btn-wa";
+      a.dataset.wa = `Сәлеметсіз бе! «${item.dataset.name}» дизайнын таңдадым (${grid.dataset.pack} пакет, ${grid.dataset.price} ₸) 💌`;
+      a.innerHTML = '<svg><use href="#wa"/></svg>Таңдау';
+      item.querySelector(".btns").append(a);
+    });
+  });
+
+  document.querySelectorAll("[data-wa]").forEach((a) => {
+    if (!ok) { a.hidden = true; return; }
+    a.href = `https://wa.me/${WA}?text=${encodeURIComponent(a.dataset.wa)}`;
+    a.target = "_blank"; a.rel = "noopener";
+  });
+})();
+</script>
 </body>
 </html>
