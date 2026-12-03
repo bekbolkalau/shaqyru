@@ -6,15 +6,24 @@
 <title>Электронды шақырту — дизайндар мен бағалар</title>
 <meta property="og:title" content="Тойға электронды шақырту 💌">
 <meta property="og:description" content="9 дизайн, қонақтар бір басумен растайды. Ашылу акциясы — 5 000 ₸-ден.">
+<meta property="og:image" content="https://bekbolkalau.github.io/shaqyru/img/logo-share.jpg">
+<meta name="theme-color" content="#F6ECE3">
+<link rel="icon" href="img/logo.jpg">
+<link rel="apple-touch-icon" href="img/logo.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Montserrat:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
-  :root { --bg: #F7F3EC; --ink: #23201D; --muted: #7A736B; --accent: #0F3B33; --gold: #C9A55C; --line: #E6DDCF; --wa: #1FA855; --sale: #B4472F; }
+  /* beige and rose gold, matching the logo */
+  :root { --bg: #F6ECE3; --ink: #3B2A22; --muted: #8A7568; --accent: #9A5F38; --gold: #C99367; --line: #EADBCD; --wa: #1FA855; --sale: #9C4F3A; }
   * { box-sizing: border-box; }
-  body { margin: 0; background: var(--bg); color: var(--ink); font-family: "Montserrat", Arial, sans-serif; }
-  header { text-align: center; padding: 48px 16px 20px; max-width: 720px; margin: 0 auto; }
-  h1 { font-size: clamp(26px, 6vw, 40px); margin: 0 0 10px; font-weight: 800; letter-spacing: -.02em; }
+  body { margin: 0; color: var(--ink); font-family: "Montserrat", Arial, sans-serif;
+    background: var(--bg) radial-gradient(900px 500px at 50% -10%, #FBF5EF, transparent 70%) no-repeat; }
+  header { text-align: center; padding: 36px 16px 20px; max-width: 720px; margin: 0 auto; }
+  header .logo { width: 104px; height: 104px; border-radius: 50%; display: block; margin: 0 auto 14px;
+    box-shadow: 0 0 0 2px #fff, 0 0 0 3px var(--gold), 0 14px 30px -12px rgba(154,95,56,.55); }
+  header .brand { font: 600 15px "Montserrat", sans-serif; letter-spacing: .22em; text-transform: uppercase; color: var(--accent); margin-bottom: 6px; }
+  h1 { font: 600 clamp(36px, 9vw, 54px)/1.05 "Cormorant Garamond", Georgia, serif; margin: 0 0 12px; letter-spacing: -.01em; }
   header p { color: var(--muted); margin: 0; line-height: 1.6; }
 
   /* packages */
@@ -22,14 +31,16 @@
     padding: 7px 14px; border-radius: 999px; }
   .packages { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; max-width: 1040px; margin: 0 auto; padding: 16px; }
   .pack { background: #fff; border: 1px solid var(--line); border-radius: 20px; padding: 20px; display: flex; flex-direction: column; position: relative; }
-  .pack.best { border: 2px solid var(--gold); box-shadow: 0 16px 40px -24px rgba(15,59,51,.5); }
+  .pack.best { border: 2px solid var(--gold); box-shadow: 0 16px 40px -24px rgba(154,95,56,.6); }
   .pack .tag { position: absolute; top: -12px; left: 20px; background: var(--gold); color: #fff; font-size: 12px; font-weight: 800; padding: 4px 10px; border-radius: 999px; }
-  .pack h3 { margin: 0; font-size: 18px; }
+  .pack h3 .n { display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--gold); color: #fff;
+    font: 800 14px "Montserrat", sans-serif; margin-right: 8px; vertical-align: 3px; }
+  .pack h3 { margin: 0; font: 600 24px/1.1 "Cormorant Garamond", Georgia, serif; }
   .pack .old { color: var(--muted); text-decoration: line-through; font-size: 15px; margin-top: 10px; }
   .pack .price { font-size: 34px; font-weight: 800; letter-spacing: -.02em; color: var(--accent); }
   .pack ul { list-style: none; padding: 0; margin: 12px 0 18px; font-size: 14px; line-height: 1.5; flex: 1; }
   .pack li { padding-left: 22px; position: relative; margin: 6px 0; }
-  .pack li::before { content: "✓"; position: absolute; left: 0; color: var(--wa); font-weight: 800; }
+  .pack li::before { content: "✓"; position: absolute; left: 0; color: var(--gold); font-weight: 800; }
   .btn-wa { display: inline-flex; align-items: center; justify-content: center; gap: 8px; text-decoration: none; background: var(--wa); color: #fff;
     font-weight: 700; font-size: 14px; padding: 13px 18px; border-radius: 999px; border: 0; }
   .btn-wa svg { width: 18px; height: 18px; fill: currentColor; }
@@ -43,7 +54,7 @@
   .phone .screen { width: 100%; height: 100%; border-radius: 28px; overflow: hidden; background: #fff; position: relative; }
   /* render each design at real phone width, then shrink it into the frame */
   .phone iframe { width: 375px; height: 820px; border: 0; transform: scale(.611); transform-origin: 0 0; pointer-events: none; }
-  .item h2 { font-size: 18px; margin: 18px 0 4px; }
+  .item h2 { font: 600 24px/1.1 "Cormorant Garamond", Georgia, serif; margin: 18px 0 4px; }
   .item .for { color: var(--muted); font-size: 14px; }
   .item .cost { margin: 8px 0 12px; font-weight: 800; color: var(--accent); }
   .item .cost s { color: var(--muted); font-weight: 600; margin-right: 6px; }
@@ -51,12 +62,12 @@
   .item a.view { display: inline-block; text-decoration: none; background: var(--accent); color: #fff; font-weight: 700; font-size: 14px;
     padding: 12px 20px; border-radius: 999px; }
   .item .btn-wa { padding: 12px 18px; }
-  .group { text-align: center; font-size: 24px; margin: 36px 16px 4px; }
+  .group { text-align: center; font: 600 34px/1.1 "Cormorant Garamond", Georgia, serif; margin: 40px 16px 4px; }
   .group-sub { text-align: center; color: var(--muted); margin: 0 16px 8px; }
   .includes { max-width: 720px; margin: 0 auto 56px; padding: 0 16px; }
   .includes ul { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; }
   .includes li { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; font-size: 14px; }
-  .includes h3 { text-align: center; font-size: 20px; margin: 0 0 16px; }
+  .includes h3 { text-align: center; font: 600 30px/1.1 "Cormorant Garamond", Georgia, serif; margin: 0 0 16px; }
   .float-wa { position: fixed; right: 16px; bottom: calc(16px + env(safe-area-inset-bottom)); z-index: 10; width: 58px; height: 58px; border-radius: 50%;
     padding: 0; box-shadow: 0 8px 24px rgba(0,0,0,.25); }
   .float-wa svg { width: 30px; height: 30px; }
@@ -69,6 +80,8 @@
 </svg>
 
 <header>
+  <img class="logo" src="img/logo.jpg" alt="toiga.shaqyru логотипі" width="104" height="104">
+  <div class="brand">toiga.shaqyru</div>
   <h1>Электронды шақырту</h1>
   <p>Тойыңызға арналған жеке сайт-шақырту. Сілтемені WhatsApp-қа жібересіз — қонақтар бір басумен растайды, сіз кім келетінін көресіз.</p>
   <span class="promo">🎉 Ашылу акциясы — 31 желтоқсанға дейін</span>
@@ -76,7 +89,7 @@
 
 <div class="packages">
   <div class="pack">
-    <h3>1 — Жеңіл</h3>
+    <h3><span class="n">1</span>Жеңіл</h3>
     <div class="old">10 000 ₸</div>
     <div class="price">5 000 ₸</div>
     <ul><li>Минимал дизайн (3 түрі)</li><li>Қонақтар тізімі</li><li>2ГИС картасы, санағыш</li></ul>
@@ -84,14 +97,14 @@
   </div>
   <div class="pack best">
     <span class="tag">Ең көп таңдалады</span>
-    <h3>2 — Фото</h3>
+    <h3><span class="n">2</span>Фото</h3>
     <div class="old">15 000 ₸</div>
     <div class="price">8 000 ₸</div>
     <ul><li>Фото-дизайн (6 түрі)</li><li>Анимация (көгершін, шам, жұлдыз…)</li><li>Қонақтар тізімі</li><li>2ГИС картасы, санағыш</li></ul>
     <a class="btn-wa" data-wa="Сәлеметсіз бе! «Фото» пакетті таңдадым (8 000 ₸) 💌"><svg><use href="#wa"/></svg>Таңдау</a>
   </div>
   <div class="pack">
-    <h3>3 — Толық</h3>
+    <h3><span class="n">3</span>Толық</h3>
     <div class="old">25 000 ₸</div>
     <div class="price">12 000 ₸</div>
     <ul><li>Фото-дизайн</li><li>Сіздің суретіңіз</li><li>Сіздің әніңіз</li><li>Қонақтар тізімі</li></ul>
