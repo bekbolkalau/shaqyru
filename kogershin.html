@@ -147,6 +147,34 @@
   .toast { position: fixed; left: 50%; top: calc(20px + env(safe-area-inset-top)); transform: translateX(-50%); background: var(--ink); color: #fff;
     padding: 10px 16px; border-radius: 12px; font-size: 14px; opacity: 0; transition: opacity .3s; z-index: 60; pointer-events: none; }
   .toast.show { opacity: 1; }
+
+  /* month calendar with the day circled */
+  .cal { max-width: 330px; margin: 0 auto 38px; padding: 22px 16px 18px; border-radius: 22px; background: var(--paper); border: 1px solid var(--line); color: var(--ink); text-align: center; }
+  .tile .cal { width: 100%; margin: 0 auto; padding: 4px 0 0; }
+  .cal-h { font: 500 32px/1 var(--serif, "Cormorant Garamond", Georgia, serif); }
+  .cal-h small { font: 400 15px var(--sans, "Inter", -apple-system, Arial, sans-serif); letter-spacing: .14em; color: var(--muted); margin-left: 4px; }
+  .cal-g { display: grid; grid-template-columns: repeat(7, 1fr); row-gap: 4px; margin-top: 16px; font: 500 14px var(--sans, "Inter", -apple-system, Arial, sans-serif); }
+  .cal-g i { font: 600 10px var(--sans, "Inter", -apple-system, Arial, sans-serif); font-style: normal; letter-spacing: .1em; color: var(--muted); padding-bottom: 6px; }
+  .cal-g span { height: 36px; display: grid; place-items: center; position: relative; z-index: 0; }
+  .cal-g .day { color: #fff; font-weight: 700; }
+  .cal-g .day::before { content: ""; position: absolute; width: 34px; height: 34px; border-radius: 50%; background: var(--rose); z-index: -1; }
+  .cal-g .day::after { content: ""; position: absolute; width: 34px; height: 34px; border-radius: 50%; border: 2px solid var(--rose); z-index: -1; animation: calPulse 2.4s ease-out infinite; }
+  .cal-g .day b { position: absolute; top: -7px; right: 0; font-size: 13px; color: var(--rose); }
+  @keyframes calPulse { from { transform: scale(1); opacity: .8; } to { transform: scale(1.7); opacity: 0; } }
+  .cal-f { margin-top: 12px; font: 500 13px var(--sans, "Inter", -apple-system, Arial, sans-serif); letter-spacing: .06em; color: var(--muted); }
+
+  /* promo under the closing words */
+  .ad { position: relative; z-index: 1; max-width: 320px; margin: 46px auto 0; text-align: center; }
+  .ad::before { content: ""; display: block; width: 60px; height: 1px; margin: 0 auto 22px; background: currentColor; opacity: .35; }
+  .ad p { margin: 0; font: 400 14px/1.5 var(--sans, "Inter", -apple-system, Arial, sans-serif); opacity: .85; }
+  .ad-b { display: flex; justify-content: center; align-items: center; gap: 10px; margin-top: 14px; }
+  .ad-wa { display: inline-flex; align-items: center; gap: 8px; background: #25D366; color: #fff; text-decoration: none; font: 600 14px var(--sans, "Inter", -apple-system, Arial, sans-serif);
+    padding: 12px 20px; border-radius: 999px; box-shadow: 0 8px 20px -10px rgba(0,0,0,.45); }
+  .ad-wa svg { width: 18px; height: 18px; fill: #fff; }
+  .ad-ig { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; box-shadow: 0 8px 20px -10px rgba(0,0,0,.45);
+    background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fd5949 45%, #d6249f 60%, #285AEB 90%); }
+  .ad-ig svg { width: 22px; height: 22px; fill: none; stroke: #fff; stroke-width: 2; }
+  .ad small { display: block; margin-top: 10px; font: 500 11px var(--sans, "Inter", -apple-system, Arial, sans-serif); letter-spacing: .14em; opacity: .6; }
 </style>
 </head>
 <body class="locked">
@@ -195,6 +223,7 @@
 </section>
 
 <section style="padding-top:8px">
+  <div class="cal reveal" id="cal"></div>
   <div class="eyebrow reveal">Тойға дейін</div>
   <div class="countdown reveal" style="margin-top:20px">
     <div><b id="cdD">0</b><span>күн</span></div>
@@ -262,6 +291,14 @@
     <div class="eyebrow" style="color:var(--gold-2)">Сіздерді күтеміз</div>
     <div class="names"><span data-f="name1"></span><span data-pair> <span class="amp">&amp;</span> </span><span data-f="name2" data-pair></span></div>
   </div>
+  <div class="ad">
+    <p>Сіздің де тойыңызға осындай<br>сайт-шақырту керек пе?</p>
+    <div class="ad-b">
+      <a class="ad-wa" href="https://wa.me/77775007717?text=%D0%A1%D3%99%D0%BB%D0%B5%D0%BC%D0%B5%D1%82%D1%81%D1%96%D0%B7%20%D0%B1%D0%B5%21%20%D0%A8%D0%B0%D2%9B%D1%8B%D1%80%D1%82%D1%83%D0%B4%D1%8B%20%D0%BA%D3%A9%D1%80%D0%B4%D1%96%D0%BC%2C%20%D0%BC%D0%B0%D2%93%D0%B0%D0%BD%20%D0%B4%D0%B0%20%D0%BE%D1%81%D1%8B%D0%BD%D0%B4%D0%B0%D0%B9%20%D1%81%D0%B0%D0%B9%D1%82-%D1%88%D0%B0%D2%9B%D1%8B%D1%80%D1%82%D1%83%20%D0%BA%D0%B5%D1%80%D0%B5%D0%BA%20%F0%9F%99%82" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 2s.8 2.3.9 2.5c.1.2 1.6 2.5 4 3.5 1.5.6 2.1.7 2.8.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>WhatsApp-қа жазу</a>
+      <a class="ad-ig" href="https://instagram.com/kuanyshqa.shaqyru" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r=".6" fill="#fff" stroke="none"/></svg></a>
+    </div>
+    <small>@KUANYSHQA.SHAQYRU</small>
+  </div>
 </footer>
 
 <button class="cta" id="cta" type="button">Келетініңізді растаңыз <i>Растау</i></button>
@@ -310,6 +347,18 @@ const INVITE = {
 
   const when = new Date(INVITE.date);
   const local = new Date(when.getTime() + 5 * 3600e3);   // Kazakhstan time on every phone
+
+  // ---------- month calendar with the day circled ----------
+  (() => {
+    const MONTHS = ["Қаңтар", "Ақпан", "Наурыз", "Сәуір", "Мамыр", "Маусым", "Шілде", "Тамыз", "Қыркүйек", "Қазан", "Қараша", "Желтоқсан"];
+    const DAYS = ["Жексенбі", "Дүйсенбі", "Сейсенбі", "Сәрсенбі", "Бейсенбі", "Жұма", "Сенбі"];
+    const y = local.getUTCFullYear(), m = local.getUTCMonth(), d = local.getUTCDate();
+    const first = (new Date(Date.UTC(y, m, 1)).getUTCDay() + 6) % 7, days = new Date(Date.UTC(y, m + 1, 0)).getUTCDate();
+    let cells = ["Дс", "Сс", "Ср", "Бс", "Жм", "Сн", "Жс"].map((w) => `<i>${w}</i>`).join("") + "<span></span>".repeat(first);
+    for (let i = 1; i <= days; i++) cells += i === d ? `<span class="day">${i}<b>♥</b></span>` : `<span>${i}</span>`;
+    const hm = String(local.getUTCHours()).padStart(2, "0") + ":" + String(local.getUTCMinutes()).padStart(2, "0");
+    $("cal").innerHTML = `<div class="cal-h">${MONTHS[m]} <small>${y}</small></div><div class="cal-g">${cells}</div><div class="cal-f">${DAYS[local.getUTCDay()]} · ${hm}</div>`;
+  })();
   const day = local.getUTCDate(), mon = local.getUTCMonth(), year = local.getUTCFullYear();
   const plain = INVITE.name2 ? `${INVITE.name1} & ${INVITE.name2}` : INVITE.name1;
   const dots = `${pad(day)}.${pad(mon + 1)}.${year}`;
