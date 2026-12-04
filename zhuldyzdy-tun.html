@@ -380,27 +380,22 @@ const INVITE = {
   }
   tick(); setInterval(tick, 1000);
 
-  // ---------- calendar: iPhone gets Apple's "add event" sheet, everyone else Google Calendar ----------
+  // ---------- calendar: iPhone opens this page's .ics file (made by make_ics.py), others Google Calendar ----------
+  // Same-tab navigation: WhatsApp and Instagram in-app browsers block new windows.
   document.querySelectorAll("[data-cal]").forEach((b) => b.onclick = () => {
+    if (/iPhone|iPad|iPod/.test(navigator.userAgent)) {
+      location.href = location.href.split(/[?#]/)[0].replace(/(\.html)?$/, ".ics");
+      return;
+    }
     const fmt = (dt) => dt.toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, "");
     const end = new Date(when.getTime() + 5 * 3600e3);
-    const title = `${plain} — ${INVITE.kind}`, place = `${INVITE.venue}, ${INVITE.address}`;
-    if (/iPhone|iPad|iPod/.test(navigator.userAgent)) {
-      const ics = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//toi//kk", "BEGIN:VEVENT",
-        `UID:${when.getTime()}@toi`, `DTSTAMP:${fmt(new Date())}`, `DTSTART:${fmt(when)}`, `DTEND:${fmt(end)}`,
-        `SUMMARY:${title}`, `LOCATION:${place}`, `URL:${location.href}`,
-        "BEGIN:VALARM", "TRIGGER:-P1D", "ACTION:DISPLAY", "DESCRIPTION:Ертең той!", "END:VALARM",
-        "END:VEVENT", "END:VCALENDAR"].join("\r\n");
-      location.href = "data:text/calendar;charset=utf-8," + encodeURIComponent(ics);
-    } else {
-      const u = new URL("https://calendar.google.com/calendar/render");
-      u.searchParams.set("action", "TEMPLATE");
-      u.searchParams.set("text", title);
-      u.searchParams.set("dates", `${fmt(when)}/${fmt(end)}`);
-      u.searchParams.set("location", place);
-      u.searchParams.set("details", `Шақырту: ${location.href}`);
-      window.open(u.toString(), "_blank");
-    }
+    const u = new URL("https://calendar.google.com/calendar/render");
+    u.searchParams.set("action", "TEMPLATE");
+    u.searchParams.set("text", `${plain} — ${INVITE.kind}`);
+    u.searchParams.set("dates", `${fmt(when)}/${fmt(end)}`);
+    u.searchParams.set("location", `${INVITE.venue}, ${INVITE.address}`);
+    u.searchParams.set("details", `Шақырту: ${location.href.split(/[?#]/)[0]}`);
+    location.href = u.toString();
   });
 
   // ---------- RSVP via WhatsApp ----------

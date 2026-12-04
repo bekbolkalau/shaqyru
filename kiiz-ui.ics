@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//kuanyshqa.shaqyru//kk
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:kiiz-ui@kuanyshqa.shaqyru
+DTSTAMP:20261204T102953Z
+DTSTART:20270619T130000Z
+DTEND:20270619T180000Z
+SUMMARY:Ержан & Айгерім — Үйлену тойы
+LOCATION:«Алтын Орда» мейрамханасы\, Алматы 
+ қ.\, Сәтбаев көшесі\, 30
+URL:https://bekbolkalau.github.io/shaqyru/kiiz-ui.html
+DESCRIPTION:Шақырту: https://bekbolkalau.github.io/shaqyru/kiiz-ui.
+ html
+BEGIN:VALARM
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:Ертең той!
+END:VALARM
+END:VEVENT
+END:VCALENDAR

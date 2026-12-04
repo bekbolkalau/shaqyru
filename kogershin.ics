@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//kuanyshqa.shaqyru//kk
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:kogershin@kuanyshqa.shaqyru
+DTSTAMP:20261204T102953Z
+DTSTART:20270529T130000Z
+DTEND:20270529T180000Z
+SUMMARY:Айгерім — Ұзату тойы
+LOCATION:«Ақ Інжу» той залы\, Астана қ.\, Тұран
+  даңғылы\, 25
+URL:https://bekbolkalau.github.io/shaqyru/kogershin.html
+DESCRIPTION:Шақырту: https://bekbolkalau.github.io/shaqyru/kogershi
+ n.html
+BEGIN:VALARM
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:Ертең той!
+END:VALARM
+END:VEVENT
+END:VCALENDAR

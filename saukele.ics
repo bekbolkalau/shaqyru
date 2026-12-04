@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//kuanyshqa.shaqyru//kk
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:saukele@kuanyshqa.shaqyru
+DTSTAMP:20261204T102953Z
+DTSTART:20270620T070000Z
+DTEND:20270620T120000Z
+SUMMARY:Айгерім — Беташар
+LOCATION:«Алтын Орда» мейрамханасы\, Алматы 
+ қ.\, Сәтбаев көшесі\, 30
+URL:https://bekbolkalau.github.io/shaqyru/saukele.html
+DESCRIPTION:Шақырту: https://bekbolkalau.github.io/shaqyru/saukele.
+ html
+BEGIN:VALARM
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:Ертең той!
+END:VALARM
+END:VEVENT
+END:VCALENDAR

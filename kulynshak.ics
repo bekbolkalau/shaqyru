@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//kuanyshqa.shaqyru//kk
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:kulynshak@kuanyshqa.shaqyru
+DTSTAMP:20261204T102953Z
+DTSTART:20270417T120000Z
+DTEND:20270417T170000Z
+SUMMARY:Алихан — Тұсаукесер
+LOCATION:«Балапан» кафесі\, Шымкент қ.\, Тәуке
+  хан даңғылы\, 5
+URL:https://bekbolkalau.github.io/shaqyru/kulynshak.html
+DESCRIPTION:Шақырту: https://bekbolkalau.github.io/shaqyru/kulynsha
+ k.html
+BEGIN:VALARM
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:Ертең той!
+END:VALARM
+END:VEVENT
+END:VCALENDAR
